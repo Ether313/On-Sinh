@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Sinh Học 11 HK1 (2026-2027)</title>
+  <style>
+    :root {
+      --bg: #f3faf5;
+      --surface: #ffffff;
+      --surface-alt: #eaf6ee;
+      --text: #12261a;
+      --muted: #4b6b58;
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --primary-soft: #dcfce7;
+      --border: #cde5d5;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 10px 30px rgba(20, 83, 45, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid #bbf7d0;
+    }
+
+    .pill-muted {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #fcd34d;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); border-color: #86efac; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-warn {
+      background: var(--warn-bg);
+      color: #78350f;
+      border-color: #f59e0b;
+    }
+    .btn-warn:hover { background: #fde68a; }
+
+    .btn-danger {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: #fca5a5;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #9ec9ae;
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    /* Login Gate */
+    .login-gate {
+      max-width: 440px;
+      margin: 48px auto;
+      padding: 28px 24px;
+    }
+    .login-gate h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: var(--primary-hover);
+    }
+    .login-gate p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .error-text {
+      color: var(--bad);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Recovery Banner */
+    .recovery-banner {
+      max-width: 1160px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .recovery-inner {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      white-space: pre-line;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    table.data-table th {
+      background: var(--surface-alt);
+      color: var(--primary-hover);
+      font-weight: 800;
+    }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #f8fdf9; }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      background: var(--surface-alt);
+      color: var(--primary-hover);
+      flex-shrink: 0;
+    }
+
+    /* True/False items */
+    .tf-list { display: grid; gap: 10px; }
+    .tf-row {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fcfefd;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tf-row.ok { border-color: #86efac; background: #f0fdf4; }
+    .tf-row.bad { border-color: #fca5a5; background: #fef2f2; }
+    .tf-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tf-btn {
+      padding: 6px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tf-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Explanation & Editor */
+    .exp-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+    }
+
+    .editor-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+    }
+
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Palette */
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .pal-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pal-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+    .pal-btn.answered { background: var(--primary-soft); border-color: #86efac; }
+    .pal-btn.correct { background: var(--ok-bg); color: #14532d; border-color: #22c55e; }
+    .pal-btn.wrong { background: var(--bad-bg); color: #7f1d1d; border-color: #ef4444; }
+    .pal-btn.partial { background: var(--warn-bg); color: #78350f; border-color: #f59e0b; }
+
+    .summary-box {
+      margin-bottom: 16px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+      border: 1px solid #86efac;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SH11</span>
+        <span>Ôn Tập Sinh Học 11 HK1 (2026–2027)</span>
+      </div>
+      <div class="header-actions">
+        <span class="pill hidden" id="userBadge"></span>
+        <span class="pill pill-muted hidden" id="bestScoreBadge"></span>
+        <button type="button" class="btn hidden" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="recovery-banner hidden" id="recoveryBanner">
+    <div class="recovery-inner">
+      <span id="recoveryText">Đã phát hiện sự cố hiển thị.</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-warn" id="resetDataBtn">Xóa dữ liệu lưu &amp; Tải lại</button>
+        <button type="button" class="btn" id="reloadBtn">Tải lại trang</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Login Gate -->
+    <section class="card login-gate" id="loginModal">
+      <h1>Đăng nhập ôn tập</h1>
+      <p>Nhập tên của bạn để bắt đầu làm bài trắc nghiệm Sinh học 11 và lưu điểm cao nhất.</p>
+      <form id="loginForm" novalidate>
+        <label for="studentNameInput" style="display:block; font-weight:700; font-size:14px; margin-bottom:6px;">
+          Họ tên hoặc biệt danh
+        </label>
+        <input
+          id="studentNameInput"
+          class="input"
+          type="text"
+          placeholder="Ví dụ: Minh Anh"
+          autocomplete="off"
+        />
+        <div class="error-text hidden" id="loginError"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px; padding:12px;">
+          Bắt đầu ôn tập
+        </button>
+      </form>
+    </section>
+
+    <!-- App Shell -->
+    <section id="appShell" class="hidden">
+      <div class="card toolbar">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div class="seg-group" role="tablist" aria-label="Phần ôn tập">
+            <button type="button" class="seg-btn active" data-section="mcq" id="tabMcq">Phần I: 4 phương án (126)</button>
+            <button type="button" class="seg-btn" data-section="tf" id="tabTf">Phần II: Đúng / Sai (34)</button>
+          </div>
+          <div class="seg-group" role="tablist" aria-label="Chế độ làm bài">
+            <button type="button" class="seg-btn active" data-mode="practice" id="modePractice">Luyện tập</button>
+            <button type="button" class="seg-btn" data-mode="exam" id="modeExam">Kiểm tra</button>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn" id="shuffleBtn">Trộn câu hỏi</button>
+          <button type="button" class="btn btn-primary" id="submitExamBtn">Nộp bài</button>
+          <button type="button" class="btn" id="restartBtn">Làm lại</button>
+        </div>
+      </div>
+
+      <div class="summary-box hidden" id="resultSummary">
+        <div>
+          <div style="font-size:18px; font-weight:800; color:#14532d;" id="resultScoreText"></div>
+          <div style="font-size:14px; color:#166534;" id="resultDetailText"></div>
+        </div>
+        <button type="button" class="btn btn-primary" id="reviewWrongBtn">Xem lại đáp án</button>
+      </div>
+
+      <div class="workspace">
+        <article class="card" id="questionCard">
+          <div class="q-header">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span class="pill" id="qNumberPill">Câu 1</span>
+              <span class="pill pill-muted" id="qTopicPill"></span>
+              <span class="pill pill-warn hidden" id="overridePill">Đã cập nhật chính thức</span>
+            </div>
+            <button type="button" class="btn btn-warn hidden" id="editOverrideBtn">Sửa đáp án</button>
+          </div>
+
+          <h2 class="q-title" id="qPrompt"></h2>
+          <div id="qTableSlot"></div>
+
+          <div id="mcqArea" class="options-grid"></div>
+          <div id="tfArea" class="tf-list hidden"></div>
+
+          <div id="explanationBox" class="exp-box hidden"></div>
+          <div id="editorBox" class="editor-box hidden"></div>
+
+          <div class="q-nav">
+            <button type="button" class="btn" id="prevBtn">← Câu trước</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Câu tiếp →</button>
+          </div>
+        </article>
+
+        <aside class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:14px;">Danh sách câu</strong>
+            <span style="font-size:12px; color:var(--muted); font-weight:700;" id="progressText">0/0</span>
+          </div>
+          <div class="palette" id="palette"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. SAFE STORAGE WRAPPER (with in-memory fallback for sandboxed iframes)
+      // =====================================================================
+      const memoryStore = Object.create(null);
+      const STORAGE_KEYS = {
+        user: 'sh11_2026_user',
+        overrides: 'sh11_2026_overrides_v1',
+        bestScores: 'sh11_2026_best_scores_v1'
+      };
+
+      function safeGet(key) {
+        try {
+          if (window.localStorage) {
+            const val = window.localStorage.getItem(key);
+            if (val !== null) return val;
+          }
+        } catch (_err) {
+          // Fallback to memory store
+        }
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+
+      function safeSet(key, value) {
+        const str = String(value);
+        memoryStore[key] = str;
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, str);
+          }
+        } catch (_err) {
+          // Fallback already updated
+        }
+      }
+
+      function safeRemove(key) {
+        delete memoryStore[key];
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (_err) {
+          // Ignore
+        }
+      }
+
+      function safeParseJson(raw, fallback) {
+        if (typeof raw !== 'string' || !raw.trim()) return fallback;
+        try {
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : fallback;
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      // =====================================================================
+      // 2. STRICT ERROR BOUNDARIES
+      // =====================================================================
+      function showRecovery(message) {
+        const banner = document.getElementById('recoveryBanner');
+        const text = document.getElementById('recoveryText');
+        if (text) text.textContent = message || 'Đã xảy ra lỗi ngoài ý muốn.';
+        if (banner) banner.classList.remove('hidden');
+      }
+
+      window.addEventListener('error', function (event) {
+        const msg = event && event.message ? event.message : 'Lỗi thực thi JavaScript.';
+        showRecovery('Sự cố hệ thống: ' + msg);
+      });
+
+      window.addEventListener('unhandledrejection', function (event) {
+        const reason = event && event.reason ? String(event.reason) : 'Lỗi bất đồng bộ.';
+        showRecovery('Sự cố tác vụ: ' + reason);
+      });
+
+      // =====================================================================
+      // 3. HTML TABLES FOR PHẦN I (35, 69, 83, 92, 125) & PHẦN II (2, 4, 10, 14, 18, 27, 33)
+      // =====================================================================
+      const TABLES = {
+        mcq35: '<table class="data-table"><thead><tr><th>Cường độ ánh sáng (klux)</th><th>0</th><th>5</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr></thead><tbody><tr><th>Cường độ quang hợp (mg CO₂/dm²/giờ)</th><td>-2</td><td>0</td><td>6</td><td>14</td><td>18</td><td>18</td><td>17</td></tr></tbody></table>',
+        mcq69: '<table class="data-table"><thead><tr><th>Học sinh</th><th>Chiều cao (m)</th><th>Cân nặng (kg)</th><th>BMI (kg/m²)</th></tr></thead><tbody><tr><td>Học sinh A</td><td>1,60</td><td>42</td><td>16,4</td></tr><tr><td>Học sinh B</td><td>1,65</td><td>58</td><td>21,3</td></tr><tr><td>Học sinh C</td><td>1,60</td><td>72</td><td>28,1</td></tr><tr><td>Học sinh D</td><td>1,70</td><td>64</td><td>22,1</td></tr></tbody></table>',
+        mcq83: '<table class="data-table"><thead><tr><th>Loài</th><th>Cơ quan trao đổi khí</th><th>Môi trường sống</th></tr></thead><tbody><tr><td>Loài 1</td><td>Bề mặt cơ thể</td><td>Đất ẩm</td></tr><tr><td>Loài 2</td><td>Hệ thống ống khí</td><td>Trên cạn</td></tr><tr><td>Loài 3</td><td>Mang</td><td>Dưới nước</td></tr><tr><td>Loài 4</td><td>Phổi và da</td><td>Vừa nước vừa cạn</td></tr></tbody></table>',
+        mcq92: '<table class="data-table"><thead><tr><th>Đoạn mạch</th><th>Tổng tiết diện (cm²)</th><th>Vận tốc máu (mm/s)</th><th>Huyết áp (mmHg)</th></tr></thead><tbody><tr><td>Động mạch chủ</td><td>2,5</td><td>400</td><td>120</td></tr><tr><td>Mao mạch</td><td>2500</td><td>0,5</td><td>25</td></tr><tr><td>Tĩnh mạch chủ</td><td>8</td><td>150</td><td>5</td></tr></tbody></table>',
+        mcq125: '<table class="data-table"><thead><tr><th>Chỉ số xét nghiệm</th><th>Kết quả của ông A</th><th>Chỉ số bình thường</th></tr></thead><tbody><tr><td>Glucose lúc đói (mmol/L)</td><td>8,6</td><td>3,9–5,5</td></tr><tr><td>Creatinine (µmol/L)</td><td>85</td><td>62–106</td></tr></tbody></table>',
+        tf2: '<table class="data-table"><thead><tr><th>Chỉ số</th><th>Máu động mạch (đến cơ)</th><th>Máu tĩnh mạch (rời cơ)</th></tr></thead><tbody><tr><td>Glucose (mg/dL)</td><td>100</td><td>75</td></tr><tr><td>Khí O₂ (mL/100mL máu)</td><td>20</td><td>8</td></tr><tr><td>Khí CO₂ (mL/100mL máu)</td><td>48</td><td>58</td></tr></tbody></table>',
+        tf4: '<table class="data-table"><thead><tr><th>Điều kiện thí nghiệm</th><th>Tốc độ thoát hơi nước (mg/dm²/giờ)</th></tr></thead><tbody><tr><td>1. Ngoài sáng, 25°C, độ ẩm 60%</td><td>250</td></tr><tr><td>2. Trong tối, 25°C, độ ẩm 60%</td><td>25</td></tr><tr><td>3. Ngoài sáng, 35°C, độ ẩm 30%</td><td>420</td></tr></tbody></table>',
+        tf10: '<table class="data-table"><thead><tr><th>Nồng độ CO₂ (ppm)</th><th>100</th><th>200</th><th>400</th><th>600</th><th>800</th><th>1000</th></tr></thead><tbody><tr><th>Tốc độ QH ở 25°C</th><td>8</td><td>16</td><td>22</td><td>25</td><td>25</td><td>25</td></tr><tr><th>Tốc độ QH ở 35°C</th><td>12</td><td>15</td><td>17</td><td>19</td><td>19</td><td>19</td></tr></tbody></table>',
+        tf14: '<table class="data-table"><thead><tr><th>Độ ẩm hạt (%)</th><th>10%</th><th>14%</th><th>18%</th><th>22%</th><th>30%</th></tr></thead><tbody><tr><th>Cường độ hô hấp (mg CO₂/kg hạt/giờ)</th><td>0,5</td><td>2,1</td><td>15,0</td><td>68,0</td><td>240,0</td></tr></tbody></table>',
+        tf18: '<table class="data-table"><thead><tr><th>Chỉ tiêu</th><th>Nhu cầu khuyến nghị</th><th>Khẩu phần thực tế của Nam</th></tr></thead><tbody><tr><td>Năng lượng (kcal/ngày)</td><td>2500</td><td>3200</td></tr><tr><td>Chất đạm - Protein (g/ngày)</td><td>75</td><td>85</td></tr><tr><td>Chất béo - Lipid (g/ngày)</td><td>65</td><td>110</td></tr><tr><td>Chất xơ (g/ngày)</td><td>25</td><td>10</td></tr></tbody></table>',
+        tf27: '<table class="data-table"><thead><tr><th>Trạng thái</th><th>Huyết áp (mmHg)</th><th>Nhịp tim (nhịp/phút)</th></tr></thead><tbody><tr><td>Nghỉ ngơi</td><td>115/75</td><td>72</td></tr><tr><td>Sau khi chạy tại chỗ 3 phút</td><td>140/80</td><td>132</td></tr><tr><td>Sau khi nghỉ lại 10 phút</td><td>118/76</td><td>76</td></tr></tbody></table>',
+        tf33: '<table class="data-table"><thead><tr><th>Chỉ số xét nghiệm</th><th>Kết quả của anh B</th><th>Khoảng tham chiếu</th></tr></thead><tbody><tr><td>Urea (mmol/L)</td><td>12,5</td><td>2,5–7,5</td></tr><tr><td>Creatinine (µmol/L)</td><td>195</td><td>62–106</td></tr><tr><td>Uric acid (µmol/L)</td><td>540</td><td>200–420</td></tr></tbody></table>'
+      };
+
+      // =====================================================================
+      // 4. QUESTION BANK - PHẦN I (126 CÂU) & PHẦN II (34 CÂU)
+      // =====================================================================
+      const MCQ_RAW = [
+        [1, 'Khái quát TĐC & CHNL', 'Vai trò cơ bản nhất của quá trình trao đổi chất và chuyển hóa năng lượng đối với sinh vật là gì?', ['Giúp sinh vật di chuyển nhanh hơn trong môi trường.', 'Cung cấp nguyên liệu cấu tạo tế bào, cơ thể và năng lượng cho các hoạt động sống.', 'Giúp sinh vật thay đổi màu sắc để thích nghi với môi trường.', 'Tạo ra các biến dị di truyền phục vụ quá trình tiến hóa.'], 1, 'TĐC & CHNL cung cấp nguyên liệu và năng lượng cho mọi hoạt động sống.'],
+        [2, 'Khái quát TĐC & CHNL', 'Ở động vật có xương sống, hệ cơ quan nào đóng vai trò chủ yếu trong việc vận chuyển các chất dinh dưỡng, khí O₂, CO₂ và chất thải?', ['Hệ tiêu hóa.', 'Hệ hô hấp.', 'Hệ tuần hoàn.', 'Hệ thần kinh.'], 2, 'Hệ tuần hoàn vận chuyển dinh dưỡng, khí hô hấp và chất thải.'],
+        [3, 'Khái quát TĐC & CHNL', 'Một vận động viên chạy marathon cần uống bổ sung nước và chất điện giải liên tục. Hoạt động này thể hiện rõ nhất dấu hiệu nào?', ['Thu nhận các chất từ môi trường.', 'Đào thải các chất ra môi trường.', 'Tổng hợp các chất và tích lũy năng lượng.', 'Phân giải các chất và giải phóng năng lượng.'], 0, 'Bổ sung nước và điện giải là thu nhận chất từ môi trường.'],
+        [4, 'Khái quát TĐC & CHNL', 'Trong giai đoạn huy động năng lượng, dạng năng lượng nào được tế bào sử dụng trực tiếp?', ['Quang năng.', 'Nhiệt năng.', 'Năng lượng trong phân tử ATP.', 'Thế năng của nước.'], 2, 'ATP là đồng tiền năng lượng sử dụng trực tiếp cho hoạt động sống.'],
+        [5, 'Khái quát TĐC & CHNL', 'Quá trình tạo ATP từ glucose tại tế bào cơ thuộc giai đoạn nào của chuyển hóa năng lượng?', ['Giai đoạn tổng hợp.', 'Giai đoạn phân giải.', 'Giai đoạn huy động năng lượng.', 'Giai đoạn đồng hóa.'], 1, 'Phân giải glucose tạo ATP thuộc giai đoạn phân giải.'],
+        [6, 'Tự dưỡng & Dị dưỡng', 'Khái niệm sinh vật tự dưỡng dùng để chỉ nhóm sinh vật có khả năng nào sau đây?', ['Tự tổng hợp chất hữu cơ từ các chất vô cơ đơn giản nhờ năng lượng ánh sáng hoặc hóa học.', 'Tự đi tìm kiếm thức ăn có sẵn từ các sinh vật khác.', 'Chỉ sống kí sinh trên thực vật bậc cao.', 'Phân giải xác chết động vật thành chất vô cơ.'], 0, 'Sinh vật tự dưỡng tự tổng hợp chất hữu cơ từ chất vô cơ.'],
+        [7, 'Tự dưỡng & Dị dưỡng', 'Nhóm sinh vật nào sau đây thuộc nhóm sinh vật tự dưỡng?', ['Cây xanh, tảo lục, vi khuẩn lam.', 'Nấm rơm, giun đất, cá chép.', 'Vi khuẩn phân giải, hổ, cây tầm gửi.', 'Trùng giày, châu chấu, giun tròn.'], 0, 'Cây xanh, tảo lục và vi khuẩn lam là sinh vật tự dưỡng.'],
+        [8, 'Tự dưỡng & Dị dưỡng', 'Nếu toàn bộ sinh vật tự dưỡng bị biến mất, điều gì sẽ xảy ra đầu tiên đối với sinh vật dị dưỡng?', ['Tự tiến hóa thành sinh vật tự dưỡng.', 'Thiếu nguồn cung cấp chất hữu cơ và khí O₂, dẫn đến suy giảm và diệt vong.', 'Nồng độ O₂ tăng đột ngột.', 'Nhiệt độ Trái Đất đóng băng ngay lập tức.'], 1, 'Sinh vật dị dưỡng phụ thuộc trực tiếp vào chất hữu cơ và O₂ từ tự dưỡng.'],
+        [9, 'Tự dưỡng & Dị dưỡng', 'Vai trò quan trọng nhất của sinh vật tự dưỡng trong điều hòa khí hậu và duy trì sự sống là gì?', ['Thải nhiều CO₂ giữ ấm.', 'Cung cấp chất hữu cơ, giải phóng O₂ và hấp thụ CO₂ làm giảm hiệu ứng nhà kính.', 'Tiêu thụ hết nước ngọt.', 'Tạo nhiệt lượng làm tan băng.'], 1, 'Tự dưỡng duy trì cân bằng O₂/CO₂ và nguồn thức ăn.'],
+        [10, 'Tự dưỡng & Dị dưỡng', 'Thả rong đuôi chó vào ao nuôi cá dựa trên cơ sở khoa học nào?', ['Hút hết dinh dưỡng của cá.', 'Quang hợp giải phóng O₂ hòa tan cho cá hô hấp và hấp thụ bớt CO₂.', 'Làm nước đục để cá trốn.', 'Tiết kháng sinh diệt vi sinh vật.'], 1, 'Rong quang hợp cung cấp O₂ hòa tan và giảm CO₂.'],
+        [11, 'Trao đổi nước', 'Tính chất nào của phân tử nước quyết định trực tiếp vai trò dung môi hòa tan?', ['Khối lượng phân tử nhỏ.', 'Nhiệt dung riêng cao.', 'Tính phân cực của phân tử nước.', 'Khả năng bay hơi nhanh.'], 2, 'Tính phân cực giúp nước liên kết và hòa tan nhiều chất.'],
+        [12, 'Trao đổi nước', 'Tế bào lông hút hấp thụ nước từ đất theo cơ chế nào?', ['Thẩm thấu.', 'Vận chuyển chủ động.', 'Nhập bào.', 'Khuếch tán nhờ ATP.'], 0, 'Nước di chuyển qua màng theo cơ chế thẩm thấu.'],
+        [13, 'Vận chuyển ở cây', 'Thành phần chủ yếu được vận chuyển trong dòng mạch gỗ (xylem) từ rễ lên lá là', ['Saccharose và amino acid.', 'Hormone thực vật và tinh bột.', 'Lipid và vitamin tan trong dầu.', 'Nước và các ion khoáng.'], 3, 'Mạch gỗ vận chuyển chủ yếu nước và ion khoáng.'],
+        [14, 'Vận chuyển ở cây', 'Hiện tượng rỉ nhựa khi cắt ngang thân sát gốc chứng minh động lực nào?', ['Động lực hút của lá.', 'Lực liên kết nước.', 'Động lực đẩy của rễ (áp suất rễ).', 'Lực bám thành mạch.'], 2, 'Rỉ nhựa ở gốc là biểu hiện của áp suất rễ.'],
+        [15, 'Thoát hơi nước', 'Nguyên nhân trực tiếp dẫn đến sự trương nước của tế bào khí khổng vào ban ngày là gì?', ['Nhiệt độ tăng cao.', 'Tế bào khí khổng tích lũy ion K⁺ và chất hữu cơ làm giảm thế nước.', 'Áp suất rễ đẩy trực tiếp.', 'Hô hấp tạo nhiều nước.'], 1, 'Tích lũy K⁺ và chất tan làm giảm thế nước, hút nước vào tế bào khí khổng.'],
+        [16, 'Dinh dưỡng khoáng', 'Nguyên tố khoáng nào là thành phần cấu tạo của phân tử diệp lục (chlorophyll)?', ['Ca.', 'Mg.', 'K.', 'Fe.'], 1, 'Mg là nguyên tố trung tâm của phân tử diệp lục.'],
+        [17, 'Dinh dưỡng khoáng', 'Lá non bị vàng úa trong khi lá già vẫn xanh thường do thiếu nguyên tố nào?', ['Fe – không tái sử dụng từ lá già.', 'N – dễ di động.', 'Mg – vận chuyển lại.', 'P – linh động.'], 0, 'Fe kém di động nên thiếu Fe biểu hiện rõ ở lá non.'],
+        [18, 'Dinh dưỡng nitơ', 'Thực vật hấp thụ trực tiếp nitơ từ đất dưới hai dạng ion nào?', ['NH₄⁺ và NO₃⁻.', 'N₂ và NO₂.', 'NH₃ và NO₂.', 'N₂O và NO₃⁻.'], 0, 'Rễ hấp thụ nitơ chủ yếu dưới dạng NH₄⁺ và NO₃⁻.'],
+        [19, 'Dinh dưỡng nitơ', 'Vì sao NH₄⁺ phải nhanh chóng được đồng hóa thành amino acid hoặc amide?', ['Dễ bay hơi qua khí khổng.', 'Làm kết tủa ion khoáng.', 'Không qua màng.', 'Tích lũy nồng độ cao gây độc cho tế bào.'], 3, 'NH₄⁺ nồng độ cao gây độc cho tế bào thực vật.'],
+        [20, 'Dinh dưỡng nitơ', 'Sự chuyển hóa nitơ theo sơ đồ: (1), (2), (4), (5) đúng; (3) sai. Có bao nhiêu phát biểu đúng?', ['5', '2', '3', '4'], 3, 'Đáp án theo tài liệu: D (4 phát biểu đúng: 1, 2, 4, 5).'],
+        [21, 'Trao đổi nước', 'Vì sao không nên tưới nước lên lá cây vào buổi trưa nắng gắt?', ['Khí khổng mở to đột ngột.', 'Bốc hơi kéo muối khoáng.', 'Giọt nước như thấu kính gây cháy lá và sốc nhiệt.', 'Rễ ngừng hoạt động hoàn toàn.'], 2, 'Giọt nước trên lá có thể gây cháy lá và sốc nhiệt.'],
+        [22, 'Cân bằng nước', 'Khi đất ngập úng kéo dài, cây trên cạn bị héo và chết chủ yếu do', ['Hòa loãng dinh dưỡng.', 'Thiếu O₂ làm rễ không hô hấp được, thiếu ATP hút khoáng và lông hút chết.', 'Áp suất thủy tĩnh tắc mạch.', 'Co nguyên sinh ngược.'], 1, 'Ngập úng thiếu O₂ làm rễ suy kiệt năng lượng và chết.'],
+        [23, 'Dinh dưỡng khoáng', 'Ánh sáng ảnh hưởng gián tiếp đến hấp thụ khoáng ở rễ thông qua cơ chế nào?', ['Kích thích trực tiếp kênh ion.', 'Tăng nhiệt độ đất.', 'Thúc đẩy quang hợp tạo năng lượng cho rễ và tăng thoát hơi nước.', 'Phân giải mùn đất.'], 2, 'Quang hợp cung cấp chất hữu cơ/ATP và thoát hơi nước tạo lực hút.'],
+        [24, 'Phân bón', 'Bón quá nhiều phân đạm hóa học vào gốc cây sẽ gây ra hiện tượng nào ngay sau đó?', ['Thế nước đất giảm thấp hơn rễ làm cây mất nước, héo.', 'Thân đổ ngã ngay lập tức.', 'Nhiệt lượng đốt cháy rễ.', 'Khí khổng đóng vĩnh viễn.'], 0, 'Nồng độ muối cao làm giảm thế nước đất, cây bị mất nước.'],
+        [25, 'Thực hành', 'Quan sát khí khổng ở lá thài lài tía thường bóc biểu bì ở mặt nào?', ['Biểu bì mặt dưới.', 'Biểu bì mặt trên.', 'Mô giậu.', 'Gân chính.'], 0, 'Biểu bì mặt dưới lá thường có nhiều khí khổng hơn.'],
+        [26, 'Thủy canh', 'Sục khí vào dung dịch thủy canh nhằm mục đích chính là gì?', ['Khuấy đều muối.', 'Cung cấp O₂ cho rễ hô hấp hiếu khí tạo ATP hút khoáng.', 'Giảm nhiệt độ.', 'Đẩy CO₂ và NH₃.'], 1, 'Rễ cần O₂ để hô hấp hiếu khí phục vụ vận chuyển chủ động.'],
+        [27, 'Quang hợp', 'Quang hợp ở thực vật là quá trình', ['Sử dụng năng lượng ánh sáng tổng hợp chất hữu cơ từ H₂O và CO₂.', 'Phân giải chất hữu cơ tạo năng lượng.', 'Hấp thụ O₂ thải CO₂ ban đêm.', 'Chuyển tinh bột thành nhiệt.'], 0, 'Khái niệm quang hợp: tổng hợp chất hữu cơ từ CO₂ và H₂O nhờ ánh sáng.'],
+        [28, 'Quang hợp', 'Phương trình tổng quát nào mô tả đúng quá trình quang hợp?', ['C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Năng lượng.', '6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (Ánh sáng, diệp lục).', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6CO₂.', '6O₂ + 12H₂O → C₆H₁₂O₆ + 6CO₂ + 6H₂O.'], 1, 'Phương trình chuẩn của quang hợp có 6CO₂ + 12H₂O tạo 6O₂ và 6H₂O.'],
+        [29, 'Quang hợp', 'Vai trò của quang hợp có ý nghĩa trực tiếp duy trì sinh vật dị dưỡng là', ['Giảm bay hơi.', 'Cung cấp chất hữu cơ làm thức ăn và khí O₂ cho hô hấp.', 'Chuyển nhiệt thành cơ năng.', 'Hút khoáng thụ động.'], 1, 'Quang hợp cung cấp nguồn dinh dưỡng và O₂ cho sinh giới.'],
+        [30, 'Sắc tố quang hợp', 'Sắc tố trực tiếp tham gia chuyển hóa quang năng thành hóa năng ở trung tâm phản ứng là', ['Chlorophyll a ở trung tâm phản ứng.', 'Carotene.', 'Xanthophyll.', 'Chlorophyll b.'], 0, 'Chlorophyll a ở trung tâm phản ứng thực hiện chuyển hóa năng lượng.'],
+        [31, 'Pha sáng', 'Sản phẩm của pha sáng cung cấp năng lượng và lực khử cho chu trình Calvin là', ['O₂ và H₂O.', 'CO₂ và tinh bột.', 'ATP và NADPH.', 'ADP và NADP⁺.'], 2, 'Pha sáng tạo ATP và NADPH cho pha tối.'],
+        [32, 'Đồng hóa carbon', 'Ở thực vật C₃, chất nhận CO₂ đầu tiên và sản phẩm ổn định đầu tiên lần lượt là', ['PEP và OAA.', 'RuBP và 3-PGA.', '3-PGA và G3P.', 'OAA và malate.'], 1, 'Chu trình Calvin ở C₃: RuBP nhận CO₂ tạo 3-PGA.'],
+        [33, 'Thực vật CAM', 'Thực vật CAM thích nghi khô hạn bằng cách', ['Đóng khí khổng cả ngày lẫn đêm.', 'Mở khí khổng ban ngày.', 'Mở khí khổng ban đêm cố định CO₂, đóng ban ngày hạn chế mất nước.', 'Tăng khí khổng mặt trên.'], 2, 'CAM cố định CO₂ ban đêm và đóng khí khổng ban ngày.'],
+        [34, 'Sản phẩm quang hợp', 'Vai trò của G3P tạo ra từ chu trình Calvin là', ['Thay thế hoàn toàn ATP.', 'Tái tạo RuBP và tổng hợp glucose, tinh bột, sucrose...', 'Xúc tác cố định đạm.', 'Sắc tố chống tia UV.'], 1, 'G3P vừa tái tạo RuBP vừa tổng hợp carbohydrate.'],
+        [35, 'Nhân tố quang hợp', 'Dựa vào bảng số liệu, điểm bù ánh sáng và điểm bão hòa ánh sáng lần lượt là', ['0 klux và 40 klux.', '10 klux và 50 klux.', '5 klux và 50 klux.', '5 klux và 30 klux.'], 3, 'Tại 5 klux cường độ = 0 (điểm bù); đạt đỉnh 18 từ 30–40 klux (điểm bão hòa 30 klux).'],
+        [36, 'Nhân tố quang hợp', 'Khi nhiệt độ vượt quá ngưỡng tối ưu (>40°C ở C₃), quang hợp giảm mạnh do', ['Chlorophyll tăng đột biến.', 'O₂ tăng làm phân giải nước.', 'Enzyme biến tính và khí khổng đóng làm giảm CO₂.', 'Rễ ngừng hút nước hoàn toàn.'], 2, 'Nhiệt độ quá cao làm biến tính enzyme và đóng khí khổng.'],
+        [37, 'Năng suất cây trồng', '90–95% khối lượng khô thực vật do quang hợp tạo ra chứng tỏ', ['Khoáng không có vai trò.', 'Quang hợp quyết định chủ yếu năng suất cây trồng.', 'Chỉ phụ thuộc nước tưới.', 'Hô hấp không ảnh hưởng.'], 1, 'Quang hợp là nền tảng tích lũy sinh khối.'],
+        [38, 'Kĩ thuật canh tác', 'Biện pháp nào tối ưu quang hợp để tăng năng suất?', ['Bón phân hợp lí, tưới khoa học, xen canh, đèn LED.', 'Trồng dày che khuất nhau.', 'Tưới trưa nắng gắt.', 'Che lưới đen cả ngày.'], 0, 'Tối ưu nguồn sáng, nước, dinh dưỡng giúp tăng năng suất.'],
+        [39, 'Thực hành', 'Dung môi thường dùng tách chiết sắc tố quang hợp là', ['Cồn 90°–96° hoặc acetone.', 'Nước cất.', 'NaCl bão hòa.', 'HCl loãng.'], 0, 'Sắc tố quang hợp tan tốt trong cồn cao độ hoặc acetone.'],
+        [40, 'Thực hành', 'Đun sôi lá trong cồn 90° trước khi nhỏ iodine nhằm mục đích gì?', ['Tăng quang hợp.', 'Cung cấp năng lượng.', 'Phá hủy tinh bột.', 'Loại bỏ diệp lục để dễ quan sát đổi màu.'], 3, 'Tẩy diệp lục giúp nhận rõ màu xanh tím của tinh bột với iodine.'],
+        [41, 'Thực hành', 'Cách chứng minh bọt khí thu được từ rong đuôi chó là O₂:', ['Nhỏ nước vôi trong.', 'Quỳ tím ẩm.', 'Đưa que đóm còn tàn đỏ vào miệng ống nghiệm thấy bùng cháy.', 'Ngửi trực tiếp.'], 2, 'O₂ duy trì sự cháy làm que đóm tàn đỏ bùng cháy.'],
+        [42, 'Hô hấp thực vật', 'Phương trình tổng quát hô hấp hiếu khí ở thực vật là', ['6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.', 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Năng lượng (ATP + nhiệt).', 'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + Năng lượng.', 'C₆H₁₂O₆ + 6CO₂ → 6O₂ + 6H₂O + Năng lượng.'], 1, 'Hô hấp hiếu khí oxi hóa hoàn toàn glucose thành CO₂, H₂O và ATP.'],
+        [43, 'Hô hấp thực vật', 'Phát biểu nào KHÔNG đúng về hô hấp ở thực vật?', ['Diễn ra ở mọi cơ quan.', 'Giải phóng năng lượng từ từ.', 'Điều kiện bình thường thực vật chủ yếu lên men.', 'Bào quan chính là ti thể.'], 2, 'Điều kiện bình thường thực vật thực hiện hô hấp hiếu khí.'],
+        [44, 'Vai trò hô hấp', 'ATP từ hô hấp không dùng trực tiếp cho hoạt động nào?', ['Vận chuyển chủ động.', 'Tổng hợp chất hữu cơ.', 'Duy trì nhiệt độ (nhiệt năng tỏa ra trực tiếp).', 'Sinh trưởng, phân chia tế bào.'], 2, 'Nhiệt tỏa ra trực tiếp giữ ấm, không qua dùng ATP.'],
+        [45, 'Vai trò hô hấp', 'Vì sao hô hấp là quá trình trung tâm của trao đổi chất?', ['Tạo O₂ cho quang hợp.', 'Tạo ATP và sản phẩm trung gian cho các quá trình tổng hợp.', 'Hút nước thụ động.', 'Chỉ diễn ra ban đêm.'], 1, 'Hô hấp cung cấp năng lượng và khung carbon trung gian.'],
+        [46, 'Nhân tố hô hấp', 'Ngày rét đậm cây chậm lớn chủ yếu vì', ['Thoát hơi nước tăng.', 'Hô hấp tăng tỏa nhiệt.', 'Enzyme hô hấp bị ức chế làm giảm ATP và chất trung gian.', 'Chuyển sang quang hợp hoàn toàn.'], 2, 'Nhiệt độ thấp làm giảm hoạt tính enzyme hô hấp.'],
+        [47, 'Giai đoạn hô hấp', 'Đường phân diễn ra tại vị trí nào trong tế bào?', ['Chất nền ti thể.', 'Màng trong ti thể.', 'Tế bào chất.', 'Lục lạp.'], 2, 'Đường phân diễn ra ở tế bào chất.'],
+        [48, 'Giai đoạn hô hấp', 'Giai đoạn tạo nhiều ATP nhất trong hô hấp hiếu khí là', ['Đường phân.', 'Chu trình Krebs.', 'Chuỗi truyền electron hô hấp.', 'Lên men rượu.'], 2, 'Chuỗi truyền electron tạo phần lớn ATP.'],
+        [49, 'Lên men', 'Đặc điểm của lên men so với hô hấp hiếu khí là', ['ATP tương đương.', 'Chỉ có đường phân và tạo rất ít ATP (2 ATP/glucose).', 'Diễn ra trong ti thể.', 'Dùng CO₂ nhận electron.'], 1, 'Lên men hiệu suất năng lượng thấp.'],
+        [50, 'Nhân tố hô hấp', 'Khí nào nồng độ cao (35–40%) ức chế trực tiếp hô hấp thực vật?', ['O₂.', 'CO₂.', 'Ánh sáng.', 'Nước.'], 1, 'Nồng độ CO₂ cao ức chế hô hấp.'],
+        [51, 'Bảo quản hạt', 'Biện pháp bảo quản hạt giống lâu, giữ nảy mầm phù hợp nhất:', ['Ngâm nước.', 'Phơi khô đến độ ẩm 10–13% rồi bảo quản khô ráo.', 'Đông lạnh -20°C ngay.', 'Ủ ấm 30°C kín.'], 1, 'Giảm độ ẩm hạn chế hô hấp tế bào.'],
+        [52, 'Ngập úng', 'Cây ngập úng lâu ngày chết vì', ['Vỡ tế bào lông hút.', 'Rửa trôi diệp lục.', 'Thiếu O₂, không hô hấp hiếu khí, tích tụ độc tố lên men.', 'Nhiệt độ quá cao.'], 2, 'Lên men kéo dài gây ngộ độc cho rễ.'],
+        [53, 'Thực hành', 'Thí nghiệm hô hấp thải CO₂ sục vào Ca(OH)₂ thấy hiện tượng gì?', ['Hóa xanh tím.', 'Vẩn đục do kết tủa CaCO₃.', 'Sủi bọt O₂.', 'Không đổi.'], 1, 'CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O.'],
+        [54, 'Quang hợp & Hô hấp', 'Sản phẩm quang hợp làm nguyên liệu trực tiếp cho hô hấp là', ['CO₂ và H₂O.', 'Glucose và O₂.', 'ATP và NADPH.', 'Tinh bột và CO₂.'], 1, 'Glucose và O₂ được dùng cho hô hấp tế bào.'],
+        [55, 'Quang hợp & Hô hấp', 'Nhận định đúng về mối quan hệ quang hợp và hô hấp:', ['Hoàn toàn độc lập.', 'Tách rời ngày/đêm.', 'Đối lập nhưng thống nhất, phụ thuộc lẫn nhau.', 'Hô hấp luôn lớn hơn.'], 2, 'Hai quá trình bổ trợ cho nhau trong chu trình vật chất và năng lượng.'],
+        [56, 'Dinh dưỡng động vật', 'Trình tự đúng 4 giai đoạn dinh dưỡng ở động vật là', ['Tiêu hóa → Lấy → Đồng hóa → Hấp thu.', 'Lấy → Hấp thu → Tiêu hóa → Đồng hóa.', 'Đồng hóa → Lấy → Tiêu hóa → Hấp thu.', 'Lấy thức ăn → Tiêu hóa thức ăn → Hấp thu chất dinh dưỡng → Đồng hóa các chất.'], 3, 'Trình tự chuẩn: Lấy → Tiêu hóa → Hấp thu → Đồng hóa.'],
+        [57, 'Dinh dưỡng động vật', 'Giai đoạn biến đổi chất dinh dưỡng phức tạp thành đơn giản gọi là', ['Tiêu hóa thức ăn.', 'Đồng hóa các chất.', 'Lấy thức ăn.', 'Thải chất bã.'], 0, 'Tiêu hóa phân giải thức ăn thành chất hấp thu được.'],
+        [58, 'Dinh dưỡng động vật', 'Vai trò của đồng hóa các chất là', ['Tổng hợp chất sống của cơ thể và tạo năng lượng.', 'Nghiền cơ học.', 'Vận chuyển qua biểu mô.', 'Thải bã.'], 0, 'Đồng hóa xây dựng tế bào và tích lũy/cung cấp năng lượng.'],
+        [59, 'Tiêu hóa', 'Động vật chưa có cơ quan tiêu hóa, tiêu hóa nội bào hoàn toàn:', ['Thủy tức, sứa.', 'Trùng biến hình, trùng giày.', 'Giun đất, châu chấu.', 'Cá chép, chim bồ câu.'], 1, 'Động vật nguyên sinh tiêu hóa nội bào.'],
+        [60, 'Tiêu hóa', 'Ở động vật có túi tiêu hóa, thức ăn được tiêu hóa theo hình thức nào?', ['Chỉ nội bào.', 'Chỉ ngoại bào.', 'Ngoại bào trong lòng túi, sau đó nội bào trong tế bào thành túi.', 'Hấp thu qua da.'], 2, 'Túi tiêu hóa kết hợp tiêu hóa ngoại bào và nội bào.'],
+        [61, 'Tiêu hóa', 'Ưu điểm nổi bật của ống tiêu hóa so với túi tiêu hóa:', ['Một chiều, không trộn lẫn chất thải, chuyên hóa chức năng.', 'Không cần enzyme.', 'Cơ thể luôn nhỏ.', 'Không cần lấy thức ăn.'], 0, 'Ống tiêu hóa tối ưu hóa hiệu suất tiêu hóa và hấp thu.'],
+        [62, 'Chế độ ăn', 'Phụ nữ mang thai và cho con bú cần điều chỉnh dinh dưỡng thế nào?', ['Tăng năng lượng, protein, sắt, calcium, vitamin.', 'Giảm tối đa protein/lipid.', 'Chỉ ăn tinh bột.', 'Cắt giảm 50% thức ăn.'], 0, 'Nhu cầu tăng cao để nuôi thai và tạo sữa.'],
+        [63, 'Chế độ ăn', 'Khẩu phần hợp lí trước khi chạy marathon vài giờ nên ưu tiên:', ['Chất béo bão hòa.', 'Carbohydrate dễ tiêu hóa kết hợp nước và điện giải.', 'Cà phê đặc, nước tăng lực.', 'Nhiều chất xơ không hòa tan.'], 1, 'Carbohydrate cung cấp glycogen dự trữ cho cơ bắp.'],
+        [64, 'Phòng bệnh tiêu hóa', 'Biện pháp phòng tránh viêm loét dạ dày – tá tràng:', ['Ăn đúng giờ, hạn chế chua cay, giảm stress, tránh rượu bia/thuốc.', 'Nhịn ăn sáng.', 'Uống nước ngọt có ga.', 'Vận động mạnh sau ăn.'], 0, 'Bảo vệ niêm mạc dạ dày bằng lối sống điều độ.'],
+        [65, 'Phòng bệnh tiêu hóa', 'Ăn chậm, nhai kĩ có lợi gì cho tiêu hóa?', ['Bỏ qua dạ dày.', 'Tăng HCl đột ngột.', 'Ngăn hấp thu béo/đường.', 'Nghiền nhỏ, thấm amylase, giảm gánh nặng cho dạ dày.'], 3, 'Hỗ trợ tiêu hóa cơ học và hóa học ngay từ khoang miệng.'],
+        [66, 'Thực phẩm sạch', 'Thực phẩm sạch (an toàn) là thực phẩm', ['Không chứa chất độc hại, mầm bệnh và giữ giá trị dinh dưỡng.', 'Nhiều gia vị cay.', 'Đắt tiền nhập khẩu.', 'Nhiều chất bảo quản.'], 0, 'Đảm bảo an toàn vệ sinh và dưỡng chất.'],
+        [67, 'Thực phẩm sạch', 'Vai trò quan trọng nhất của thực phẩm sạch đối với sức khỏe:', ['Miễn dịch mọi bệnh hô hấp.', 'Phòng ngộ độc, bệnh tiêu hóa và bệnh mạn tính.', 'Thay thế tập luyện.', 'Tăng amylase gấp 10 lần.'], 1, 'Giảm phơi nhiễm độc tố và tác nhân gây bệnh.'],
+        [68, 'Bệnh học đường', 'Hai bệnh học đường liên quan trực tiếp mất cân bằng dinh dưỡng:', ['Cận thị và cong vẹo cột sống.', 'Béo phì và suy dinh dưỡng.', 'Sâu răng và viêm họng.', 'Sốt xuất huyết và cảm cúm.'], 1, 'Thừa hoặc thiếu dinh dưỡng dẫn đến béo phì hoặc suy dinh dưỡng.'],
+        [69, 'Bệnh học đường', 'Dựa vào bảng BMI, học sinh nào có nguy cơ cao bị béo phì?', ['Học sinh A.', 'Học sinh B.', 'Học sinh C.', 'Học sinh D.'], 2, 'Học sinh C có BMI = 28,1 (vượt ngưỡng 18,5–22,9).'],
+        [70, 'Bệnh học đường', 'Nguyên nhân chủ yếu làm tăng béo phì ở học sinh là', ['Ăn nhiều rau quả.', 'Tập luyện quá nhiều.', 'Khẩu phần dư năng lượng kết hợp ít vận động.', 'Ngủ đủ 8 tiếng.'], 2, 'Mất cân bằng năng lượng nạp vào và tiêu hao.'],
+        [71, 'Hô hấp động vật', 'Quá trình hô hấp ở động vật gồm những giai đoạn nào?', ['Hô hấp ngoài, vận chuyển khí và hô hấp tế bào.', 'Lấy O₂ và thải CO₂.', 'Phân giải tạo ATP.', 'Trao đổi qua bề mặt và lưu thông.'], 0, '3 giai đoạn: hô hấp ngoài, vận chuyển khí, hô hấp tế bào.'],
+        [72, 'Hô hấp động vật', 'Vai trò trực tiếp của hô hấp tế bào là', ['Cung cấp O₂.', 'Tạo năng lượng ATP cho hoạt động sống.', 'Thải CO₂.', 'Ổn định áp suất thẩm thấu.'], 1, 'Hô hấp tế bào tổng hợp ATP.'],
+        [73, 'Trao đổi khí', 'Động vật trao đổi khí chủ yếu qua bề mặt cơ thể:', ['Giun đất, thủy tức, giun dẹp.', 'Châu chấu, gián, ong.', 'Cá chép, tôm, cua.', 'Chim, thằn lằn, chó.'], 0, 'Da ẩm và bề mặt cơ thể mỏng giúp khuếch tán khí.'],
+        [74, 'Trao đổi khí', 'Đặc điểm giúp mang cá trao đổi khí hiệu quả cao:', ['Cùng chiều.', 'Dòng nước chảy ngược chiều với dòng máu trong mao mạch mang.', 'Có phế nang.', 'Có túi khí dự trữ.'], 1, 'Cơ chế ngược chiều duy trì chênh lệch phân áp khí.'],
+        [75, 'Trao đổi khí', 'Phổi chim trao đổi khí hiệu quả nhất ở cạn nhờ', ['Kích thước lớn nhất.', 'Nhiều phế nang.', 'Hệ thống túi khí giúp khí lưu thông một chiều qua phổi cả khi hít vào và thở ra.', 'Cơ hoành phát triển.'], 2, 'Dòng khí một chiều giàu O₂ liên tục qua mao mạch phổi.'],
+        [76, 'Trao đổi khí', 'Bề mặt trao đổi khí KHÔNG có đặc điểm nào?', ['Diện tích lớn.', 'Mỏng và ẩm ướt.', 'Nhiều mao mạch.', 'Dày và có lớp sừng bảo vệ.'], 3, 'Lớp sừng dày cản trở khuếch tán khí.'],
+        [77, 'Hô hấp thủy sản', 'Sục khí/quạt nước trong nuôi tôm cá nhằm mục đích chính:', ['Tăng O₂ hòa tan và giải phóng khí độc.', 'Tạo dòng chảy săn thịt.', 'Giảm nhiệt độ.', 'Diệt tảo.'], 0, 'Đảm bảo đủ O₂ và giảm tích tụ khí độc.'],
+        [78, 'Hô hấp lưỡng cư', 'Nuôi ếch cần giữ ẩm vì', ['Uống nước qua da.', 'Da ếch là bề mặt trao đổi khí cần ẩm để O₂, CO₂ khuếch tán.', 'Phổi không hoạt động.', 'Tiêu hóa nhanh hơn.'], 1, 'Trao đổi khí qua da đòi hỏi bề mặt ẩm ướt.'],
+        [79, 'Tác hại thuốc lá', 'Chất gây nghiện mạnh, co mạch, tăng nhịp tim trong thuốc lá là', ['CO.', 'Nicotine.', 'Hắc ín.', 'SO₂.'], 1, 'Nicotine tác động trực tiếp lên thần kinh và tim mạch.'],
+        [80, 'Thể dục hô hấp', 'Lợi ích của tập thể dục đều đặn cho hệ hô hấp:', ['Tăng phế nang mới mỗi ngày.', 'Tăng sức cơ hô hấp, tăng dung tích sống và hiệu quả trao đổi khí.', 'Nhịp tim nghỉ = 0.', 'Tăng nhịp thở nghỉ.'], 1, 'Cải thiện thông khí và dung tích sống.'],
+        [81, 'Bệnh hô hấp', 'Bệnh nhiễm trùng đường hô hấp cấp tính gây viêm phế nang là', ['Hen suyễn.', 'Viêm phổi.', 'Khí phế thũng.', 'Ung thư phổi.'], 1, 'Viêm phổi do vi khuẩn/virus gây viêm các phế nang.'],
+        [82, 'Phòng bệnh hô hấp', 'Biện pháp nào KHÔNG giúp phòng ngừa hiệu quả bệnh hô hấp?', ['Đeo khẩu trang.', 'Tiêm vaccine.', 'Đóng kín cửa phòng suốt ngày không thông khí.', 'Rửa tay, vệ sinh mũi họng.'], 2, 'Không khí tù đọng làm tăng tích tụ mầm bệnh.'],
+        [83, 'Trao đổi khí', 'Các loài 1, 2, 3, 4 trong bảng lần lượt là:', ['Giun đất, châu chấu, cá chép, ếch đồng.', 'Châu chấu, giun đất, ếch đồng, cá chép.', 'Cá chép, ếch đồng, giun đất, châu chấu.', 'Ếch đồng, cá chép, châu chấu, giun đất.'], 0, 'Khớp cơ quan trao đổi khí và môi trường sống.'],
+        [84, 'Tuần hoàn', 'Ở động vật đa bào lớn, hệ tuần hoàn đóng vai trò chính là', ['Tiêu hóa thức ăn.', 'Vận chuyển dinh dưỡng, khí hô hấp và chất thải.', 'Sinh toàn bộ ATP.', 'Bài tiết qua da.'], 1, 'Hệ tuần hoàn kết nối các cơ quan trong cơ thể.'],
+        [85, 'Tuần hoàn', 'Nhóm động vật chưa có hệ tuần hoàn là', ['Chân khớp.', 'Thân mềm.', 'Ruột khoang.', 'Cá xương.'], 2, 'Ruột khoang trao đổi trực tiếp với môi trường.'],
+        [86, 'Tuần hoàn', 'Điểm khác biệt cơ bản của hệ tuần hoàn hở là', ['Không có tim.', 'Máu chảy tự do không mạch.', 'Máu có đoạn ra khỏi mạch trộn với dịch mô.', 'Không chở khí.'], 2, 'Máu chảy vào xoang cơ thể trộn với dịch mô.'],
+        [87, 'Tuần hoàn', 'Ở cá xương (tuần hoàn đơn), máu đi nuôi cơ thể là máu', ['Giàu O₂ từ tâm thất.', 'Giàu O₂ xuất phát từ mang.', 'Nghèo O₂ từ tâm nhĩ.', 'Pha trộn.'], 1, 'Sau khi qua mang nhận O₂, máu đi nuôi cơ thể.'],
+        [88, 'Cấu tạo tim', 'Thành tâm thất trái dày hơn tâm thất phải vì', ['Chứa máu gấp đôi.', 'Đẩy máu đi khắp cơ thể (vòng tuần hoàn lớn).', 'Đẩy máu lên phổi áp lực cao.', 'Nhận máu từ tĩnh mạch chủ.'], 1, 'Vòng tuần hoàn lớn cần lực bơm mạnh.'],
+        [89, 'Hoạt động tim', 'Thứ tự các pha trong một chu kì tim bình thường là', ['Co thất → Co nhĩ → Dãn chung.', 'Co nhĩ → Co thất → Dãn chung.', 'Dãn chung → Co thất → Co nhĩ.', 'Co nhĩ → Dãn chung → Co thất.'], 1, 'Chu kì tim: co tâm nhĩ → co tâm thất → dãn chung.'],
+        [90, 'Hệ mạch', 'Mạch máu có thành mỏng nhất giúp trao đổi chất là', ['Động mạch chủ.', 'Tiểu động mạch.', 'Mao mạch.', 'Tĩnh mạch chủ.'], 2, 'Thành mao mạch chỉ gồm một lớp tế bào biểu mô.'],
+        [91, 'Hệ mạch', 'Vận tốc máu chậm nhất ở mao mạch có ý nghĩa gì?', ['Tăng huyết áp.', 'Thuận lợi cho trao đổi chất và khí giữa máu và tế bào.', 'Tránh vỡ hồng cầu.', 'Chống đông máu.'], 1, 'Đủ thời gian để khuếch tán chất dinh dưỡng và khí.'],
+        [92, 'Hệ mạch', 'Nhận xét nào đúng từ bảng số liệu hệ mạch?', ['Tiết diện lớn thì vận tốc nhanh.', 'Huyết áp giảm dần từ động mạch đến mao mạch và thấp nhất ở tĩnh mạch.', 'Vận tốc tĩnh mạch chậm hơn mao mạch.', 'Huyết áp tỉ lệ thuận tiết diện.'], 1, 'Huyết áp giảm dần theo chiều dòng máu.'],
+        [93, 'Điều hòa tim mạch', 'Khi hoạt động mạnh, thần kinh giao cảm tiết chất nào làm tăng nhịp tim?', ['Acetylcholine.', 'Adrenalin/Noradrenalin.', 'Insulin.', 'Thyroxine.'], 1, 'Adrenalin/Noradrenalin kích thích tim đập nhanh và mạnh.'],
+        [94, 'Rượu bia & Tim mạch', 'Tác hại trực tiếp của lạm dụng rượu bia lên hệ tim mạch:', ['Giảm nhịp tim vĩnh viễn.', 'Tăng huyết áp, rối loạn nhịp tim, tăng nguy cơ đột quỵ.', 'Tăng đàn hồi động mạch.', 'Làm sạch mảng xơ vữa.'], 1, 'Rượu bia làm tổn thương mạch máu và cơ tim.'],
+        [95, 'Thể dục tuần hoàn', 'Người tập luyện đều đặn có nhịp tim nghỉ thấp hơn nhưng lưu lượng tim vẫn đảm bảo do', ['Cơ tim dày, thể tích tâm thu tăng.', 'Giảm hồng cầu.', 'Hệ dẫn truyền yếu.', 'Van tim chậm.'], 0, 'Mỗi nhát bóp bơm được nhiều máu hơn.'],
+        [96, 'Phòng bệnh tuần hoàn', 'Biện pháp KHÔNG giúp phòng chống xơ vữa động mạch:', ['Hạn chế dầu mỡ.', 'Tập thể dục.', 'Hút thuốc lá để giảm căng thẳng.', 'Ăn nhiều rau quả.'], 2, 'Hút thuốc lá thúc đẩy xơ vữa động mạch.'],
+        [97, 'Thực hành', 'Tim ếch tách rời vẫn co bóp trong dung dịch Ringer chứng minh', ['Phụ thuộc thần kinh trung ương.', 'Tim có tính tự động nhờ hệ dẫn truyền tim.', 'Ringer chứa hormone.', 'Không cần O₂.'], 1, 'Hệ dẫn truyền tự phát xung điện.'],
+        [98, 'An toàn giao thông', 'Ý nghĩa quan trọng nhất của xử phạt nồng độ cồn khi lái xe:', ['Tăng ngân sách.', 'Giảm tai nạn giao thông, bảo vệ tính mạng và sức khỏe cộng đồng.', 'Hạn chế đồ uống.', 'Khuyến khích đi bộ.'], 1, 'Phòng ngừa tai nạn và bảo vệ cộng đồng.'],
+        [99, 'Nguyên nhân gây bệnh', 'Tác nhân thuộc nguyên nhân bên trong gây bệnh:', ['Vi khuẩn Salmonella.', 'Đột biến gene gây bệnh hồng cầu hình liềm.', 'Tia UV.', 'Plasmodium.'], 1, 'Đột biến gene là yếu tố di truyền bên trong.'],
+        [100, 'Nguyên nhân gây bệnh', 'Bụi mịn và tiếng ồn kéo dài thuộc nhóm nguyên nhân nào?', ['Bên trong chuyển hóa.', 'Bên ngoài sinh học.', 'Bên ngoài cơ học, vật lí, hóa học.', 'Bên trong thoái hóa.'], 2, 'Tiếng ồn (vật lí) và bụi mịn (hóa học/vật lí).'],
+        [101, 'Miễn dịch', 'Xác suất mắc bệnh nhỏ dù tiếp xúc nhiều mầm bệnh là nhờ', ['Tuần hoàn kín.', 'Hệ miễn dịch bảo vệ nhiều tầng.', 'Lớp sừng toàn thân.', 'Thân nhiệt biến đổi.'], 1, 'Hệ miễn dịch gồm hàng rào vật lí, hóa học và tế bào.'],
+        [102, 'Miễn dịch', 'Giải thích đúng nhất vì sao nguy cơ lớn nhưng xác suất bị bệnh nhỏ:', ['Mầm bệnh không sinh sản.', 'Hàng rào bảo vệ và đáp ứng miễn dịch loại bỏ mầm bệnh sớm.', 'Acid dạ dày diệt hết.', 'Thần kinh chặn tuyệt đối.'], 1, 'Cơ chế phòng vệ liên tục ngăn mầm bệnh xâm nhập và nhân lên.'],
+        [103, 'Miễn dịch', 'Khái niệm miễn dịch là khả năng cơ thể', ['Tiêu hóa chất độc.', 'Nhận diện và loại bỏ tác nhân lạ gây bệnh, giữ khỏe mạnh.', 'Tăng trao đổi chất.', 'Thích nghi nhiệt độ.'], 1, 'Bảo vệ cơ thể khỏi tác nhân gây hại.'],
+        [104, 'Miễn dịch', 'Khi vi khuẩn vượt qua da trầy xước, tuyến phòng thủ ngay tại chỗ là', ['Lympho B tiết kháng thể ngay.', 'Đại thực bào, bạch cầu trung tính thực bào và phản ứng viêm.', 'Tuyến ức tạo hồng cầu.', 'Tăng mồ hôi rửa trôi.'], 1, 'Miễn dịch không đặc hiệu phản ứng nhanh tại chỗ.'],
+        [105, 'Miễn dịch', 'Không tái phát sởi nhờ cơ chế nào?', ['Da không thấm.', 'Miễn dịch không đặc hiệu ghi nhớ.', 'Tế bào nhớ kích hoạt đáp ứng miễn dịch thứ phát nhanh và mạnh.', 'Virus suy yếu trong khí.'], 2, 'Trí nhớ miễn dịch đặc hiệu.'],
+        [106, 'Miễn dịch', 'Tế bào trực tiếp tiết kháng thể trong miễn dịch dịch thể là', ['Tế bào T độc (T_c).', 'Tế bào B (tương bào).', 'Đại thực bào.', 'Bạch cầu ưa acid.'], 1, 'Tương bào biệt hóa từ lympho B tiết kháng thể.'],
+        [107, 'Vaccine', 'Bản chất của tiêm vaccine là đưa vào cơ thể', ['Kháng thể động vật.', 'Kháng sinh liều cao.', 'Kháng nguyên làm yếu, bất hoạt hoặc một phần cấu trúc mầm bệnh.', 'Bạch cầu hiến tặng.'], 2, 'Kích thích tạo miễn dịch chủ động nhân tạo.'],
+        [108, 'Kháng sinh', 'Thử phản ứng trước khi tiêm kháng sinh nhằm mục đích gì?', ['Kiểm tra kháng thuốc.', 'Phát hiện sớm nguy cơ sốc phản vệ.', 'Tăng diệt khuẩn.', 'Đo hấp thụ.'], 1, 'Đảm bảo an toàn cho bệnh nhân.'],
+        [109, 'HIV', 'HIV phá hủy chủ yếu loại tế bào nào?', ['Hồng cầu.', 'Tế bào lympho T hỗ trợ (T_H / CD4).', 'Tiểu cầu.', 'Biểu mô ruột.'], 1, 'HIV làm suy giảm miễn dịch qua tế bào CD4+.'],
+        [110, 'Bệnh tự miễn', 'Bệnh tự miễn xảy ra khi', ['Mất khả năng tạo kháng thể.', 'Hệ miễn dịch tấn công nhầm tế bào, mô bình thường của cơ thể.', 'Ung thư di căn.', 'Thiếu vitamin.'], 1, 'Rối loạn nhận diện tự thân.'],
+        [111, 'Điều tra tiêm chủng', 'Thông tin quan trọng nhất để đánh giá độ bao phủ miễn dịch cộng đồng:', ['Chiều cao, cân nặng.', 'Tỉ lệ người tiêm đủ mũi theo nhóm tuổi và loại bệnh.', 'Số phòng khám.', 'Thói quen ăn.'], 1, 'Phản ánh trực tiếp tỉ lệ bảo vệ cộng đồng.'],
+        [112, 'Bài tiết', 'Bài tiết là quá trình', ['Lọc và thải chất dư thừa, độc hại từ trao đổi chất ra khỏi cơ thể.', 'Hấp thụ dinh dưỡng.', 'Phân giải đơn phân.', 'Vận chuyển khí.'], 0, 'Duy trì sự ổn định môi trường trong.'],
+        [113, 'Bài tiết', 'Bài tiết ngừng trệ gây nguy hiểm chủ yếu vì', ['Tích tụ độc tố gây rối loạn nội môi và nhiễm độc tế bào.', 'Không nhận ánh sáng.', 'Tiêu hóa quá nhanh.', 'Mất nước bằng 0.'], 0, 'Chất thải chuyển hóa tích tụ gây độc.'],
+        [114, 'Thận', 'Đơn vị chức năng của thận là', ['Phế nang.', 'Hồng cầu.', 'Nephron.', 'Vi nhung mao.'], 2, 'Mỗi thận có hàng triệu nephron.'],
+        [115, 'Thận', 'Thận điều hòa cân bằng nội môi qua cơ chế nào?', ['Tiết insulin/glucagon.', 'Điều chỉnh nước, muối khoáng và ion (H⁺, HCO₃⁻) qua nước tiểu.', 'Trao đổi khí.', 'Tổng hợp glycogen.'], 1, 'Giữ ổn định áp suất thẩm thấu và pH.'],
+        [116, 'Nội môi', 'Nội môi của cơ thể động vật gồm', ['Máu, bạch huyết và dịch mô.', 'Dịch nội bào và tiêu hóa.', 'Nước tiểu và mồ hôi.', 'Dịch mật và tụy.'], 0, 'Môi trường dịch bao quanh tế bào.'],
+        [117, 'Cân bằng động', 'Chỉ số dao động quanh khoảng xác định gọi là', ['Cân bằng tĩnh.', 'Cân bằng động.', 'Rối loạn chuyển hóa.', 'Phản xạ không điều kiện.'], 1, 'Cân bằng nội môi là cân bằng động.'],
+        [118, 'Điều hòa nội môi', 'Ngoài thận, cơ quan tham gia điều hòa cân bằng nội môi:', ['Tủy xương, tuyến nước bọt.', 'Thực quản, ruột già.', 'Phổi, gan và hệ đệm trong máu.', 'Cơ vân, xương.'], 2, 'Phổi, gan, hệ đệm phối hợp cùng thận.'],
+        [119, 'Cơ chế nội môi', 'Các vị trí (1), (2), (3) trong sơ đồ điều hòa nội môi lần lượt là:', ['Điều khiển → Thực hiện → Tiếp nhận.', 'Thực hiện → Tiếp nhận → Điều khiển.', 'Tiếp nhận → Thực hiện → Điều khiển.', 'Bộ phận tiếp nhận kích thích → Bộ phận điều khiển → Bộ phận thực hiện.'], 3, 'Tiếp nhận → Điều khiển → Thực hiện.'],
+        [120, 'Liên hệ ngược', 'Đường huyết giảm tác động làm tụy ngừng tiết insulin là', ['Liên hệ ngược âm tính.', 'Liên hệ ngược dương tính.', 'Phản xạ có điều kiện.', 'Khuếch đại tín hiệu.'], 0, 'Cơ chế kìm hãm giúp ổn định chỉ số.'],
+        [121, 'Bảo vệ thận', 'Biện pháp bảo vệ thận khỏe mạnh:', ['Nhịn tiểu thường xuyên.', 'Lạm dụng thuốc.', 'Uống đủ nước, ăn nhạt hợp lí, không lạm dụng thuốc, hạn chế rượu bia.', 'Ăn thật nhiều muối.'], 2, 'Giảm gánh nặng lọc và tránh tổn thương nhu mô thận.'],
+        [122, 'Bệnh thận', 'Nhịn tiểu lâu, uống ít nước dễ gây sỏi thận vì', ['Nước tiểu cô đặc, khoáng chất dễ kết tinh tạo sỏi.', 'Vỡ cầu thận.', 'Giảm máu vỏ não.', 'Tăng mật.'], 0, 'Tăng độ bão hòa chất khoáng trong nước tiểu.'],
+        [123, 'Điều trị suy thận', 'Biện pháp thay thế duy trì sự sống khi suy thận giai đoạn cuối:', ['Chạy thận nhân tạo định kì hoặc ghép thận.', 'Uống nhiều nước hơn.', 'Truyền glucose liên tục.', 'Tăng mồ hôi.'], 0, 'Thay thế chức năng lọc máu của thận.'],
+        [124, 'Xét nghiệm', 'Ý nghĩa quan trọng nhất của xét nghiệm máu và nước tiểu định kì:', ['Thay thế ăn uống/tập luyện.', 'Tăng hồng cầu trực tiếp.', 'Ngăn tuyệt đối mầm bệnh.', 'Phát hiện sớm rối loạn nội môi và bệnh lí tiềm ẩn.'], 3, 'Sàng lọc và can thiệp kịp thời.'],
+        [125, 'Xét nghiệm', 'Nhận định chính xác về kết quả của ông A:', ['Nguy cơ cao tiểu đường, chức năng lọc thận bình thường.', 'Suy thận nặng, đường bình thường.', 'Hạ đường huyết cấp.', 'Cả hai rối loạn nặng.'], 0, 'Glucose 8,6 mmol/L (cao), Creatinine 85 µmol/L (bình thường).'],
+        [126, 'Xét nghiệm', 'Trong nước tiểu bình thường, chỉ số phải âm tính là', ['Urea và nước.', 'Protein (đạm) và Glucose (đường).', 'Ion Na⁺ và Cl⁻.', 'Uric acid.'], 1, 'Cầu thận giữ lại protein và tái hấp thu hết glucose.']
+      ];
+
+      const TF_RAW = [
+        [1, 'TĐC & CHNL', 'Khi nghiên cứu dấu hiệu đặc trưng của trao đổi chất và chuyển hóa năng lượng ở người:', [
+          ['Phổi trao đổi khí O₂ và CO₂ là biểu hiện thu nhận và đào thải chất.', true, 'Đúng.'],
+          ['Tổng hợp protein tại ribosome là quá trình phân giải và giải phóng năng lượng.', false, 'Sai. Tổng hợp protein là đồng hóa (tích lũy năng lượng).'],
+          ['Hệ thần kinh và nội tiết tham gia điều hòa tốc độ trao đổi chất.', true, 'Đúng.'],
+          ['Sốt cao kéo dài vượt ngưỡng có thể làm biến tính enzyme, rối loạn trao đổi chất.', true, 'Đúng.']
+        ]],
+        [2, 'Mối quan hệ TĐC', 'Bảng số liệu máu động mạch và tĩnh mạch qua cơ bắp khi vận động mạnh:', [
+          ['Cơ bắp đã thu nhận glucose và khí O₂ từ máu động mạch.', true, 'Đúng.'],
+          ['Lượng CO₂ tăng lên do tế bào cơ thực hiện quang hợp.', false, 'Sai. Do hô hấp tế bào.'],
+          ['Glucose được phân giải tạo ATP phục vụ co cơ.', true, 'Đúng.'],
+          ['Thiếu O₂ kéo dài có thể chuyển sang phân giải kị khí tạo lactic acid gây mỏi cơ.', true, 'Đúng.']
+        ], 'tf2'],
+        [3, 'Trao đổi nước ở cây', 'Nhận định về quá trình trao đổi nước ở thực vật:', [
+          ['Gồm 3 giai đoạn: hấp thụ ở rễ, vận chuyển ở thân, thoát hơi nước ở lá.', true, 'Đúng.'],
+          ['Nước vào mạch gỗ chỉ đi theo con đường tế bào chất duy nhất.', false, 'Sai. Có cả con đường gian bào.'],
+          ['Mạch rây vận chuyển chất hữu cơ từ nguồn đến cơ quan chứa.', true, 'Đúng.'],
+          ['Lực liên kết nước và lực bám thành mạch giữ cột nước liên tục.', true, 'Đúng.']
+        ]],
+        [4, 'Thoát hơi nước', 'Bảng tốc độ thoát hơi nước ở các điều kiện môi trường:', [
+          ['Trong tối khí khổng đóng, chủ yếu thoát hơi nước qua lớp cutin.', true, 'Đúng.'],
+          ['Thoát hơi nước hạ nhiệt lá và tạo động lực đầu trên.', true, 'Đúng.'],
+          ['Ở điều kiện 3, nhiệt độ cao và độ ẩm thấp làm tốc độ tăng so với 1.', true, 'Đúng.'],
+          ['Thiếu nước kéo dài, cây sẽ mở rộng khí khổng hơn nữa để làm mát.', false, 'Sai. Cây đóng khí khổng để chống mất nước.']
+        ], 'tf4'],
+        [5, 'Dinh dưỡng khoáng', 'Nhận định về nguyên tố khoáng và dinh dưỡng nitơ:', [
+          ['Nguyên tố đại lượng chiếm >0,01% khối lượng chất khô (N, P, K, Ca, Mg, S).', true, 'Đúng.'],
+          ['Khử nitrate diễn ra theo sơ đồ NO₃⁻ → NO₂⁻ → NH₄⁺.', true, 'Đúng.'],
+          ['Nitrogenase chuyển N₂ thành NO₃⁻.', false, 'Sai. Chuyển N₂ thành NH₃/NH₄⁺.'],
+          ['Bón phân cân đối giúp tăng năng suất và hạn chế ô nhiễm.', true, 'Đúng.']
+        ]],
+        [6, 'Chống chịu', 'Phản ứng thích nghi của thực vật với môi trường bất lợi:', [
+          ['Cây chịu hạn có rễ sâu, cutin dày hoặc lá biến thành gai.', true, 'Đúng.'],
+          ['Cây ngập mặn tích lũy chất tan làm giảm thế nước để hút nước.', true, 'Đúng.'],
+          ['Cây chống ngập úng có mô khí dẫn O₂ xuống rễ.', true, 'Đúng.'],
+          ['Auxin kích thích đóng khí khổng khi hạn.', false, 'Sai. Hormone đóng khí khổng là ABA.']
+        ]],
+        [7, 'Thực hành', 'Thí nghiệm cắm cành hoa hồng trắng vào nước mực đỏ:', [
+          ['Mực đỏ di chuyển lên cánh hoa qua mạch gỗ.', true, 'Đúng.'],
+          ['Gió nhẹ làm tốc độ chuyển màu nhanh hơn.', true, 'Đúng.'],
+          ['Bôi vaseline kín mặt dưới lá làm tốc độ hút nước tăng lên.', false, 'Sai. Bít khí khổng làm giảm thoát hơi nước và hút nước.'],
+          ['Chứng minh vai trò thoát hơi nước đối với vận chuyển nước.', true, 'Đúng.']
+        ]],
+        [8, 'Quang hợp', 'Nhận định về quá trình quang hợp ở thực vật:', [
+          ['Chuyển hóa quang năng thành hóa năng.', true, 'Đúng.'],
+          ['Khí O₂ có nguồn gốc từ phân li CO₂.', false, 'Sai. O₂ có nguồn gốc từ H₂O.'],
+          ['Pha sáng diễn ra trên màng thylakoid tạo ATP, NADPH, O₂.', true, 'Đúng.'],
+          ['Không có quang hợp, CO₂ tăng gây hiệu ứng nhà kính.', true, 'Đúng.']
+        ]],
+        [9, 'C₃, C₄, CAM', 'Nhận định về C₃, C₄ và CAM:', [
+          ['C₄ có hai loại lục lạp ở mô giậu và bao bó mạch.', true, 'Đúng.'],
+          ['C₄ và CAM đều cố định CO₂ qua 2 giai đoạn trước chu trình Calvin.', true, 'Đúng.'],
+          ['Nhiệt độ cao, ánh sáng mạnh ở nhiệt đới, C₃ năng suất cao hơn C₄.', false, 'Sai. C₄ cao hơn vì không có hô hấp sáng.'],
+          ['Tưới dứa sáng sớm hoặc chiều tối phù hợp thích nghi CAM.', true, 'Đúng.']
+        ]],
+        [10, 'Nhân tố quang hợp', 'Bảng tốc độ quang hợp theo nồng độ CO₂ và nhiệt độ:', [
+          ['Tăng CO₂ từ 100 lên 800 ppm làm tốc độ tăng ở cả 2 mức nhiệt.', true, 'Đúng.'],
+          ['Điểm bão hòa CO₂ ở cả 25°C và 35°C đều là 800 ppm.', true, 'Đúng.'],
+          ['Thích hợp trồng ở 35°C hơn 25°C.', false, 'Sai. Ở 25°C tốc độ cao hơn.'],
+          ['Bơm thêm CO₂ lên 1200 ppm ở 25°C sẽ tăng mạnh tiếp.', false, 'Sai. Đã đạt bão hòa.']
+        ], 'tf10'],
+        [11, 'Năng suất cây trồng', 'Trang trại rau thủy canh dùng đèn LED:', [
+          ['Ánh sáng đỏ và xanh tím có hiệu quả quang hợp cao nhất.', true, 'Đúng.'],
+          ['Chỉ dùng ánh sáng xanh lục cho cây sinh trưởng nhanh nhất.', false, 'Sai. Lá phản xạ xanh lục.'],
+          ['Tăng diện tích bộ lá và giữ xanh bền giúp tăng năng suất.', true, 'Đúng.'],
+          ['Bón quá nhiều đạm sát thu hoạch tăng chất lượng rau.', false, 'Sai. Dễ sâu bệnh và tích lũy nitrat.']
+        ]],
+        [12, 'Thực hành quang hợp', 'Nhận định về thực hành quang hợp:', [
+          ['Quan sát được lục lạp di chuyển ở rong đuôi chó.', true, 'Đúng.'],
+          ['Carotenoid di chuyển chậm hơn chlorophyll trên giấy sắc kí.', false, 'Sai. Carotenoid di chuyển nhanh hơn.'],
+          ['Phần lá che giấy đen không đổi màu xanh tím với iodine.', true, 'Đúng.'],
+          ['Đưa nguồn sáng lại gần làm tăng số bọt khí O₂ (chưa bão hòa).', true, 'Đúng.']
+        ]],
+        [13, 'Hô hấp tế bào', 'Sơ đồ: Glucose -(1)→ Pyruvic acid -(2)→ Krebs -(3)→ Chuỗi truyền electron:', [
+          ['(1) là đường phân ở tế bào chất, không cần O₂.', true, 'Đúng.'],
+          ['(2) và (3) diễn ra trong ti thể.', true, 'Đúng.'],
+          ['CO₂ giải phóng chủ yếu ở (1) và (3).', false, 'Sai. CO₂ giải phóng ở oxi hóa pyruvic acid và chu trình Krebs.'],
+          ['Ức chế (3) làm giảm mạnh ATP nhưng (1) vẫn diễn ra.', true, 'Đúng.']
+        ]],
+        [14, 'Bảo quản hạt', 'Bảng cường độ hô hấp hạt lúa theo độ ẩm:', [
+          ['Độ ẩm tăng từ 10% lên 30%, hô hấp tăng rất mạnh.', true, 'Đúng.'],
+          ['Ở 10%, enzyme hô hấp hoạt động rất yếu/bất hoạt.', true, 'Đúng.'],
+          ['Bảo quản lâu dài nên phơi hạt đến độ ẩm 22%.', false, 'Sai. Cần 10–13%.'],
+          ['Tăng lên 80°C ở độ ẩm 30% làm hô hấp cực đại.', false, 'Sai. Enzyme bị biến tính.']
+        ], 'tf14'],
+        [15, 'Thực hành hô hấp', 'Bình A (hạt nảy mầm), bình B (hạt luộc nguội):', [
+          ['Bình B là mẫu đối chứng.', true, 'Đúng.'],
+          ['Sau 4 giờ, nhiệt độ bình A cao hơn bình B.', true, 'Đúng.'],
+          ['Hạt bình B chết nên không hô hấp, không tỏa nhiệt.', true, 'Đúng.'],
+          ['Thay bình A bằng hạt khô hoàn toàn sẽ tăng nhiệt cao hơn.', false, 'Sai. Hạt khô hô hấp cực yếu.']
+        ]],
+        [16, 'Quang hợp & Hô hấp', 'Mối quan hệ quang hợp và hô hấp:', [
+          ['Quang hợp tích lũy năng lượng, hô hấp giải phóng năng lượng.', true, 'Đúng.'],
+          ['CO₂ và H₂O là sản phẩm hô hấp, nguyên liệu quang hợp.', true, 'Đúng.'],
+          ['Không có hô hấp, cây vẫn quang hợp và lớn bình thường.', false, 'Sai. Thiếu ATP và khung carbon.'],
+          ['Tối ưu quang hợp và giữ hô hấp hợp lí giúp tăng năng suất.', true, 'Đúng.']
+        ]],
+        [17, 'Tiêu hóa', 'Quá trình dinh dưỡng và tiêu hóa ở động vật:', [
+          ['Ống tiêu hóa tiêu hóa hóa học chủ yếu nhờ enzyme tuyến tiêu hóa.', true, 'Đúng.'],
+          ['Thủy tức có túi tiêu hóa nên ăn và thải qua cùng lỗ miệng.', true, 'Đúng.'],
+          ['Hấp thu mạnh nhất ở dạ dày.', false, 'Sai. Mạnh nhất ở ruột non.'],
+          ['Phần lớn dinh dưỡng hấp thu ở ruột non về gan xử lí.', true, 'Đúng.']
+        ]],
+        [18, 'Dinh dưỡng', 'Bảng khẩu phần ăn thực tế của Nam:', [
+          ['Dư thừa năng lượng và chất béo so với khuyến nghị.', true, 'Đúng.'],
+          ['Chất xơ đạt 40% (10/25), dễ táo bón.', true, 'Đúng.'],
+          ['Duy trì lâu dài và ít vận động dễ béo phì, rối loạn mỡ máu.', true, 'Đúng.'],
+          ['Nên ăn thêm đồ chiên rán và cắt hoàn toàn tinh bột.', false, 'Sai. Cần giảm béo, tăng rau xanh.']
+        ], 'tf18'],
+        [19, 'An toàn thực phẩm', 'Nhận định về an toàn thực phẩm:', [
+          ['Thực phẩm sạch hạn chế ngộ độc và kí sinh trùng.', true, 'Đúng.'],
+          ['Thực phẩm ôi thiu nấu chín kĩ luôn an toàn tuyệt đối.', false, 'Sai. Độc tố chịu nhiệt có thể tồn tại.'],
+          ['Rửa tay, ăn chín uống sôi phòng tiêu chảy và giun sán.', true, 'Đúng.'],
+          ['Đồ ăn đường phố phẩm màu độc hại tăng nguy cơ bệnh tiêu hóa.', true, 'Đúng.']
+        ]],
+        [20, 'Hô hấp động vật', 'Vai trò của hô hấp ở động vật:', [
+          ['Hô hấp chỉ là hít vào và thở ra.', false, 'Sai. Gồm hô hấp ngoài, vận chuyển khí và hô hấp tế bào.'],
+          ['Trao đổi khí giúp lấy O₂ và thải CO₂.', true, 'Đúng.'],
+          ['Hô hấp tế bào diễn ra ở ti thể tạo ATP.', true, 'Đúng.'],
+          ['Ngừng trao đổi khí thì hô hấp hiếu khí vẫn kéo dài bình thường.', false, 'Sai. Thiếu O₂ sẽ ngừng.']
+        ]],
+        [21, 'Trao đổi khí ở chim', 'Sơ đồ trao đổi khí ở chim:', [
+          ['Hít vào: khí giàu O₂ vào túi khí sau và một phần qua phổi.', true, 'Đúng.'],
+          ['Thở ra: khí từ túi khí sau tiếp tục đẩy qua phổi.', true, 'Đúng.'],
+          ['Trao đổi khí chỉ diễn ra khi hít vào.', false, 'Sai. Diễn ra cả hít vào và thở ra.'],
+          ['Nhờ túi khí, phổi có luồng khí giàu O₂ một chiều.', true, 'Đúng.']
+        ]],
+        [22, 'Thể dục hô hấp', 'Tập thể dục và hệ hô hấp:', [
+          ['Tập đều đặn tăng dung tích sống.', true, 'Đúng.'],
+          ['Nhịp thở nghỉ thường chậm và sâu hơn.', true, 'Đúng.'],
+          ['Chạy cường độ cao làm nhịp thở tăng.', true, 'Đúng.'],
+          ['Nên tập nặng ở ngã tư giờ cao điểm.', false, 'Sai. Hít nhiều bụi mịn và khí độc.']
+        ]],
+        [23, 'Ô nhiễm không khí', 'Ảnh hưởng của ô nhiễm không khí:', [
+          ['SO₂, NO₂ kích ứng đường hô hấp, dễ viêm phế quản.', true, 'Đúng.'],
+          ['Chỉ ảnh hưởng người già, không ảnh hưởng trẻ em.', false, 'Sai. Ảnh hưởng mọi lứa tuổi.'],
+          ['Đốt rơm rạ tăng bụi mịn và CO.', true, 'Đúng.'],
+          ['Trồng cây xanh cải thiện chất lượng không khí.', true, 'Đúng.']
+        ]],
+        [24, 'Phòng bệnh hô hấp', 'Phòng bệnh đường hô hấp mùa lạnh/dịch:', [
+          ['Giữ ấm cổ và ngực.', true, 'Đúng.'],
+          ['Mở cửa sổ thông thoáng.', true, 'Đúng.'],
+          ['Dùng chung khăn mặt, cốc uống nước để tăng đề kháng.', false, 'Sai. Dễ lây nhiễm chéo.'],
+          ['Tiêm vaccine là biện pháp chủ động hiệu quả.', true, 'Đúng.']
+        ]],
+        [25, 'Tim người', 'Cấu tạo và hoạt động của tim người:', [
+          ['Van nhĩ - thất đưa máu từ tâm thất lên động mạch.', false, 'Sai. Từ tâm nhĩ xuống tâm thất.'],
+          ['Nút xoang nhĩ tự phát xung điện.', true, 'Đúng.'],
+          ['Pha dãn chung chiếm tỉ lệ lớn nhất trong chu kì tim.', true, 'Đúng.'],
+          ['Tổn thương hoàn toàn nút nhĩ thất làm xung không xuống tâm thất.', true, 'Đúng.']
+        ]],
+        [26, 'Thể dục tuần hoàn', 'Tác động của luyện tập đến tuần hoàn:', [
+          ['Tăng thể tích tâm thu.', true, 'Đúng.'],
+          ['Tăng số lượng mao mạch hoạt động ở cơ xương.', true, 'Đúng.'],
+          ['Làm tăng nhịp tim lúc nghỉ ngơi.', false, 'Sai. Nhịp tim nghỉ giảm.'],
+          ['Giảm cholesterol xấu (LDL).', true, 'Đúng.']
+        ]],
+        [27, 'Thực hành đo huyết áp', 'Kết quả đo huyết áp và nhịp tim của bạn A:', [
+          ['Trạng thái nghỉ nằm trong giới hạn bình thường.', true, 'Đúng.'],
+          ['Vận động mạnh làm huyết áp tâm thu tăng mạnh hơn tâm trương.', true, 'Đúng.'],
+          ['Nghỉ 10 phút có xu hướng hồi phục.', true, 'Đúng.'],
+          ['Sau 30 phút vẫn 132 nhịp/phút là hoàn toàn bình thường.', false, 'Sai. Là dấu hiệu bất thường.']
+        ], 'tf27'],
+        [28, 'Thực hành tim ếch', 'Mổ tim ếch và tìm hiểu hoạt động tim:', [
+          ['Hủy tủy trước khi mổ để giữ trạng thái tim.', true, 'Đúng.'],
+          ['Thắt nút Stannius làm nhĩ và thất ngừng đập tạm thời.', true, 'Đúng.'],
+          ['Kích thích dây hỗn hợp luôn làm tim nhanh ngay lập tức.', false, 'Sai. Đối giao cảm thường chiếm ưu thế trước.'],
+          ['Nhỏ Ringer lạnh làm nhịp tim chậm lại.', true, 'Đúng.']
+        ]],
+        [29, 'Vaccine', 'Vai trò tiêm phòng vaccine:', [
+          ['Tạo miễn dịch chủ động nhân tạo.', true, 'Đúng.'],
+          ['Tế bào nhớ giúp đáp ứng nhanh, tạo nhiều kháng thể.', true, 'Đúng.'],
+          ['Chỉ có lợi cho cá nhân được tiêm.', false, 'Sai. Tạo miễn dịch cộng đồng.'],
+          ['Hiệu quả và tiết kiệm nhất để phòng bệnh truyền nhiễm.', true, 'Đúng.']
+        ]],
+        [30, 'Dị ứng', 'Hiện tượng dị ứng và thử phản ứng kháng sinh:', [
+          ['Dị ứng là phản ứng quá mức với dị nguyên.', true, 'Đúng.'],
+          ['IgE trên tế bào mast kích thích giải phóng histamine.', true, 'Đúng.'],
+          ['Sốc phản vệ là phản ứng nhẹ, tự khỏi.', false, 'Sai. Cực kì nguy hiểm, cần cấp cứu.'],
+          ['Thử da giúp phát hiện nguy cơ sốc phản vệ.', true, 'Đúng.']
+        ]],
+        [31, 'Điều tra tiêm chủng', 'Điều tra tiêm phòng cúm mùa (200 người):', [
+          ['Lập bảng hỏi là bước cần thiết.', true, 'Đúng.'],
+          ['Đề xuất tăng truyền thông cho nhóm tỉ lệ thấp.', true, 'Đúng.'],
+          ['Chỉ ghi nhận cảm tính, không cần số liệu.', false, 'Sai. Cần thống kê chính xác.'],
+          ['Giúp đánh giá hiệu quả y tế dự phòng.', true, 'Đúng.']
+        ]],
+        [32, 'Thận & Nội môi', 'Vai trò thận và điều hòa áp suất thẩm thấu:', [
+          ['Thận thải khoảng 90% sản phẩm thải hòa tan qua nước tiểu.', true, 'Đúng.'],
+          ['Mất nước làm áp suất thẩm thấu máu giảm.', false, 'Sai. Áp suất thẩm thấu tăng.'],
+          ['Áp suất thẩm thấu tăng kích thích tiết ADH tăng tái hấp thụ nước.', true, 'Đúng.'],
+          ['Rượu bia ức chế ADH nên dễ mất nước.', true, 'Đúng.']
+        ]],
+        [33, 'Xét nghiệm', 'Kết quả xét nghiệm sinh hóa máu của anh B:', [
+          ['Cả 3 chỉ số đều cao hơn bình thường.', true, 'Đúng.'],
+          ['Creatinine cao cho thấy suy giảm lọc cầu thận.', true, 'Đúng.'],
+          ['Uric acid cao kéo dài dễ gây gout hoặc sỏi thận.', true, 'Đúng.'],
+          ['Nên tăng thịt đỏ, nội tạng và uống ít nước.', false, 'Sai. Cần hạn chế purine và uống đủ nước.']
+        ], 'tf33'],
+        [34, 'Bài tiết & Nội môi', 'Bài tiết và cân bằng nội môi:', [
+          ['Bài tiết lọc thải chất dư thừa, độc hại giữ môi trường trong.', true, 'Đúng.'],
+          ['Thận là cơ quan duy nhất điều hòa cân bằng nội môi.', false, 'Sai. Còn phổi, gan, hệ đệm...'],
+          ['Liên hệ ngược điều chỉnh chỉ số vượt ngưỡng về cân bằng.', true, 'Đúng.'],
+          ['Thân nhiệt ~37°C và pH máu 7,35–7,45 là hằng số nội môi.', true, 'Đúng.']
+        ]]
+      ];
+
+      // =====================================================================
+      // 5. STATE & OVERRIDES SYNC (BroadcastChannel + storage event)
+      // =====================================================================
+      const ADMIN_USERNAME = 'Ether313';
+      let channel = null;
+      try {
+        if (typeof BroadcastChannel === 'function') {
+          channel = new BroadcastChannel('sh11_2026_overrides_channel');
+        }
+      } catch (_err) {
+        channel = null;
+      }
+
+      const state = {
+        user: '',
+        isAdmin: false,
+        section: 'mcq', // 'mcq' | 'tf'
+        mode: 'practice', // 'practice' | 'exam'
+        submitted: false,
+        editorOpen: false,
+        index: 0,
+        order: { mcq: [], tf: [] },
+        optionMaps: Object.create(null), // mcqId -> [origIdx, ...]
+        answersMcq: Object.create(null), // mcqId -> origIdx
+        answersTf: Object.create(null), // tfId -> { a: bool, b: bool, c: bool, d: bool }
+        overrides: safeParseJson(safeGet(STORAGE_KEYS.overrides), { mcq: {}, tf: {} }),
+        bestScores: safeParseJson(safeGet(STORAGE_KEYS.bestScores), {})
+      };
+
+      if (!state.overrides || typeof state.overrides !== 'object') state.overrides = { mcq: {}, tf: {} };
+      if (!state.overrides.mcq) state.overrides.mcq = {};
+      if (!state.overrides.tf) state.overrides.tf = {};
+
+      function buildOrders(shuffle) {
+        state.order.mcq = MCQ_RAW.map(function (item) { return item[0]; });
+        state.order.tf = TF_RAW.map(function (item) { return item[0]; });
+        if (shuffle) {
+          shuffleArray(state.order.mcq);
+          shuffleArray(state.order.tf);
+        }
+        state.optionMaps = Object.create(null);
+        MCQ_RAW.forEach(function (item) {
+          const map = [0, 1, 2, 3];
+          if (shuffle) shuffleArray(map);
+          state.optionMaps[item[0]] = map;
+        });
+      }
+
+      function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+      }
+
+      function getEffectiveMcq(id) {
+        const base = MCQ_RAW.find(function (x) { return x[0] === id; }) || MCQ_RAW[0];
+        const ov = state.overrides.mcq && state.overrides.mcq[id] ? state.overrides.mcq[id] : null;
+        return {
+          id: base[0],
+          topic: base[1],
+          prompt: base[2],
+          options: base[3],
+          correctIdx: ov && typeof ov.correctIdx === 'number' ? ov.correctIdx : base[4],
+          explanation: ov && typeof ov.explanation === 'string' ? ov.explanation : base[5],
+          tableKey: base[0] === 35 ? 'mcq35' : base[0] === 69 ? 'mcq69' : base[0] === 83 ? 'mcq83' : base[0] === 92 ? 'mcq92' : base[0] === 125 ? 'mcq125' : null,
+          overridden: Boolean(ov)
+        };
+      }
+
+      function getEffectiveTf(id) {
+        const base = TF_RAW.find(function (x) { return x[0] === id; }) || TF_RAW[0];
+        const ov = state.overrides.tf && state.overrides.tf[id] ? state.overrides.tf[id] : null;
+        const letters = ['a', 'b', 'c', 'd'];
+        const statements = base[3].map(function (st, idx) {
+          const key = letters[idx];
+          const hasOv = ov && ov.statements && Object.prototype.hasOwnProperty.call(ov.statements, key);
+          return {
+            key: key,
+            text: st[0],
+            correct: hasOv ? Boolean(ov.statements[key]) : Boolean(st[1]),
+            explanation: ov && ov.explanations && typeof ov.explanations[key] === 'string' ? ov.explanations[key] : st[2]
+          };
+        });
+        return {
+          id: base[0],
+          topic: base[1],
+          prompt: base[2],
+          statements: statements,
+          tableKey: base[4] || null,
+          overridden: Boolean(ov)
+        };
+      }
+
+      function broadcastOverrides() {
+        const payload = JSON.stringify(state.overrides);
+        safeSet(STORAGE_KEYS.overrides, payload);
+        if (channel) {
+          try { channel.postMessage({ type: 'overrides', overrides: state.overrides }); } catch (_err) {}
+        }
+      }
+
+      window.addEventListener('storage', function (event) {
+        if (event && event.key === STORAGE_KEYS.overrides) {
+          state.overrides = safeParseJson(event.newValue, { mcq: {}, tf: {} });
+          if (!state.overrides.mcq) state.overrides.mcq = {};
+          if (!state.overrides.tf) state.overrides.tf = {};
+          renderAll();
+        }
+      });
+
+      if (channel) {
+        channel.onmessage = function (event) {
+          if (event && event.data && event.data.type === 'overrides' && event.data.overrides) {
+            state.overrides = event.data.overrides;
+            if (!state.overrides.mcq) state.overrides.mcq = {};
+            if (!state.overrides.tf) state.overrides.tf = {};
+            renderAll();
+          }
+        };
+      }
+
+      // =====================================================================
+      // 6. AUTH & SCORING
+      // =====================================================================
+      function updateHeaderBadges() {
+        const userBadge = document.getElementById('userBadge');
+        const bestBadge = document.getElementById('bestScoreBadge');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loggedIn = Boolean(state.user);
+
+        userBadge.classList.toggle('hidden', !loggedIn);
+        bestBadge.classList.toggle('hidden', !loggedIn);
+        logoutBtn.classList.toggle('hidden', !loggedIn);
+
+        if (!loggedIn) return;
+        userBadge.textContent = 'Học sinh: ' + state.user;
+        const userScores = state.bestScores[state.user] || {};
+        const mcqBest = typeof userScores.mcq === 'number' ? userScores.mcq + '/126' : '--';
+        const tfBest = typeof userScores.tf === 'number' ? userScores.tf + '/34' : '--';
+        bestBadge.textContent = 'Kỉ lục: I ' + mcqBest + ' · II ' + tfBest;
+      }
+
+      function applyGateVisibility() {
+        const loggedIn = Boolean(state.user);
+        document.getElementById('loginModal').classList.toggle('hidden', loggedIn);
+        document.getElementById('appShell').classList.toggle('hidden', !loggedIn);
+        updateHeaderBadges();
+      }
+
+      function loginUser(rawName) {
+        const name = String(rawName || '').trim();
+        const errEl = document.getElementById('loginError');
+        if (!name) {
+          errEl.textContent = 'Vui lòng nhập tên trước khi vào ôn tập.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        state.user = name;
+        state.isAdmin = name === ADMIN_USERNAME;
+        state.submitted = false;
+        state.editorOpen = false;
+        safeSet(STORAGE_KEYS.user, name);
+        applyGateVisibility();
+        renderAll();
+      }
+
+      function logoutUser() {
+        state.user = '';
+        state.isAdmin = false;
+        state.editorOpen = false;
+        safeRemove(STORAGE_KEYS.user);
+        document.getElementById('studentNameInput').value = '';
+        applyGateVisibility();
+      }
+
+      // =====================================================================
+      // 7. GRADING & RENDERING
+      // =====================================================================
+      function isTfComplete(ans) {
+        return ans && ['a', 'b', 'c', 'd'].every(function (k) { return typeof ans[k] === 'boolean'; });
+      }
+
+      function scoreTfQuestion(q, ans) {
+        if (!ans) return 0;
+        let correctCount = 0;
+        q.statements.forEach(function (st) {
+          if (ans[st.key] === st.correct) correctCount++;
+        });
+        return correctCount;
+      }
+
+      function computeExamResult() {
+        if (state.section === 'mcq') {
+          let correct = 0;
+          MCQ_RAW.forEach(function (item) {
+            const q = getEffectiveMcq(item[0]);
+            if (state.answersMcq[q.id] === q.correctIdx) correct++;
+          });
+          return { score: correct, total: MCQ_RAW.length, label: correct + ' / ' + MCQ_RAW.length + ' câu đúng' };
+        }
+        let full = 0;
+        let subCorrect = 0;
+        TF_RAW.forEach(function (item) {
+          const q = getEffectiveTf(item[0]);
+          const c = scoreTfQuestion(q, state.answersTf[q.id]);
+          subCorrect += c;
+          if (c === 4) full++;
+        });
+        return {
+          score: full,
+          total: TF_RAW.length,
+          label: full + ' / ' + TF_RAW.length + ' câu trọn vẹn (' + subCorrect + '/' + (TF_RAW.length * 4) + ' ý đúng)'
+        };
+      }
+
+      function renderToolbarState() {
+        document.getElementById('tabMcq').classList.toggle('active', state.section === 'mcq');
+        document.getElementById('tabTf').classList.toggle('active', state.section === 'tf');
+        document.getElementById('modePractice').classList.toggle('active', state.mode === 'practice');
+        document.getElementById('modeExam').classList.toggle('active', state.mode === 'exam');
+        document.getElementById('submitExamBtn').classList.toggle('hidden', state.mode !== 'exam');
+      }
+
+      function renderPalette() {
+        const ids = state.order[state.section] || [];
+        const palette = document.getElementById('palette');
+        palette.innerHTML = '';
+        let answeredCount = 0;
+
+        ids.forEach(function (id, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pal-btn';
+          btn.textContent = String(id);
+          if (idx === state.index) btn.classList.add('current');
+
+          if (state.section === 'mcq') {
+            const ans = state.answersMcq[id];
+            if (typeof ans === 'number') answeredCount++;
+            if (state.mode === 'practice' && typeof ans === 'number') {
+              const q = getEffectiveMcq(id);
+              btn.classList.add(ans === q.correctIdx ? 'correct' : 'wrong');
+            } else if (state.mode === 'exam' && state.submitted) {
+              const q = getEffectiveMcq(id);
+              btn.classList.add(ans === q.correctIdx ? 'correct' : 'wrong');
+            } else if (typeof ans === 'number') {
+              btn.classList.add('answered');
+            }
+          } else {
+            const ans = state.answersTf[id];
+            if (isTfComplete(ans)) answeredCount++;
+            if ((state.mode === 'practice' && isTfComplete(ans)) || (state.mode === 'exam' && state.submitted)) {
+              const q = getEffectiveTf(id);
+              const c = scoreTfQuestion(q, ans);
+              if (c === 4) btn.classList.add('correct');
+              else if (c === 0) btn.classList.add('wrong');
+              else btn.classList.add('partial');
+            } else if (ans && Object.keys(ans).length > 0) {
+              btn.classList.add('answered');
+            }
+          }
+
+          btn.addEventListener('click', function () {
+            state.index = idx;
+            state.editorOpen = false;
+            renderQuestion();
+          });
+          palette.appendChild(btn);
+        });
+
+        document.getElementById('progressText').textContent = answeredCount + '/' + ids.length;
+      }
+
+      function renderEditor(q) {
+        const box = document.getElementById('editorBox');
+        if (!state.isAdmin || !state.editorOpen) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.remove('hidden');
+
+        if (state.section === 'mcq') {
+          const letters = ['A', 'B', 'C', 'D'];
+          box.innerHTML =
+            '<div style="font-weight:800; color:#78350f; margin-bottom:8px;">Chỉnh sửa đáp án chính thức (Câu ' + q.id + ')</div>' +
+            '<label style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">Đáp án đúng</label>' +
+            '<select id="edMcqCorrect" class="select" style="margin-bottom:10px;">' +
+            q.options.map(function (opt, i) {
+              return '<option value="' + i + '"' + (i === q.correctIdx ? ' selected' : '') + '>' + letters[i] + '. ' + escapeHtml(opt) + '</option>';
+            }).join('') +
+            '</select>' +
+            '<label style="display:block; font-size:13px; font-weight:700; margin-bottom:4px;">Giải thích</label>' +
+            '<textarea id="edMcqExp" class="input" rows="2">' + escapeHtml(q.explanation) + '</textarea>' +
+            '<div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-primary" id="saveMcqOverride">Lưu &amp; đồng bộ</button>' +
+            '<button type="button" class="btn btn-danger" id="resetMcqOverride">Khôi phục gốc</button>' +
+            '</div>';
+
+          document.getElementById('saveMcqOverride').addEventListener('click', function () {
+            const corr = Number(document.getElementById('edMcqCorrect').value);
+            const exp = document.getElementById('edMcqExp').value;
+            state.overrides.mcq[q.id] = { correctIdx: corr, explanation: exp };
+            broadcastOverrides();
+            state.editorOpen = false;
+            renderAll();
+          });
+          document.getElementById('resetMcqOverride').addEventListener('click', function () {
+            delete state.overrides.mcq[q.id];
+            broadcastOverrides();
+            state.editorOpen = false;
+            renderAll();
+          });
+        } else {
+          const rowsHtml = q.statements.map(function (st) {
+            return (
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">' +
+              '<span style="font-size:13px; font-weight:700;">Ý ' + st.key + ')</span>' +
+              '<select data-tf-key="' + st.key + '" class="select ed-tf-sel" style="max-width:140px;">' +
+              '<option value="true"' + (st.correct ? ' selected' : '') + '>Đúng</option>' +
+              '<option value="false"' + (!st.correct ? ' selected' : '') + '>Sai</option>' +
+              '</select></div>'
+            );
+          }).join('');
+          box.innerHTML =
+            '<div style="font-weight:800; color:#78350f; margin-bottom:8px;">Chỉnh sửa Đúng/Sai chính thức (Câu ' + q.id + ')</div>' +
+            rowsHtml +
+            '<div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-primary" id="saveTfOverride">Lưu &amp; đồng bộ</button>' +
+            '<button type="button" class="btn btn-danger" id="resetTfOverride">Khôi phục gốc</button>' +
+            '</div>';
+
+          document.getElementById('saveTfOverride').addEventListener('click', function () {
+            const stMap = {};
+            box.querySelectorAll('.ed-tf-sel').forEach(function (sel) {
+              stMap[sel.getAttribute('data-tf-key')] = sel.value === 'true';
+            });
+            state.overrides.tf[q.id] = { statements: stMap };
+            broadcastOverrides();
+            state.editorOpen = false;
+            renderAll();
+          });
+          document.getElementById('resetTfOverride').addEventListener('click', function () {
+            delete state.overrides.tf[q.id];
+            broadcastOverrides();
+            state.editorOpen = false;
+            renderAll();
+          });
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderQuestion() {
+        try {
+          const ids = state.order[state.section] || [];
+          if (!ids.length) return;
+          if (state.index < 0) state.index = 0;
+          if (state.index >= ids.length) state.index = ids.length - 1;
+          const currentId = ids[state.index];
+
+          const editBtn = document.getElementById('editOverrideBtn');
+          editBtn.classList.toggle('hidden', !state.isAdmin);
+
+          const tableSlot = document.getElementById('qTableSlot');
+          const mcqArea = document.getElementById('mcqArea');
+          const tfArea = document.getElementById('tfArea');
+          const expBox = document.getElementById('explanationBox');
+
+          if (state.section === 'mcq') {
+            const q = getEffectiveMcq(currentId);
+            document.getElementById('qNumberPill').textContent = 'Câu ' + q.id + ' (Phần I · ' + (state.index + 1) + '/' + ids.length + ')';
+            document.getElementById('qTopicPill').textContent = q.topic;
+            document.getElementById('overridePill').classList.toggle('hidden', !q.overridden);
+            document.getElementById('qPrompt').textContent = q.prompt;
+            tableSlot.innerHTML = q.tableKey && TABLES[q.tableKey] ? '<div class="table-wrap">' + TABLES[q.tableKey] + '</div>' : '';
+
+            mcqArea.classList.remove('hidden');
+            tfArea.classList.add('hidden');
+            mcqArea.innerHTML = '';
+
+            const optMap = state.optionMaps[q.id] || [0, 1, 2, 3];
+            const letters = ['A', 'B', 'C', 'D'];
+            const selectedOrig = state.answersMcq[q.id];
+            const showFeedback = (state.mode === 'practice' && typeof selectedOrig === 'number') || (state.mode === 'exam' && state.submitted);
+
+            optMap.forEach(function (origIdx, pos) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'opt-btn';
+              if (selectedOrig === origIdx) btn.classList.add('selected');
+              if (showFeedback) {
+                if (origIdx === q.correctIdx) btn.classList.add('correct');
+                else if (selectedOrig === origIdx) btn.classList.add('wrong');
+              }
+
+              const letter = document.createElement('span');
+              letter.className = 'opt-letter';
+              letter.textContent = letters[pos];
+
+              const label = document.createElement('span');
+              label.textContent = q.options[origIdx];
+
+              btn.appendChild(letter);
+              btn.appendChild(label);
+              btn.addEventListener('click', function () {
+                state.answersMcq[q.id] = origIdx;
+                renderQuestion();
+                renderPalette();
+              });
+              mcqArea.appendChild(btn);
+            });
+
+            if (showFeedback) {
+              const corrLetter = letters[optMap.indexOf(q.correctIdx)] || '';
+              expBox.classList.remove('hidden');
+              expBox.innerHTML = '<strong>Đáp án đúng: ' + corrLetter + '. ' + escapeHtml(q.options[q.correctIdx]) + '</strong><br/>' + escapeHtml(q.explanation);
+            } else {
+              expBox.classList.add('hidden');
+              expBox.innerHTML = '';
+            }
+            renderEditor(q);
+          } else {
+            const q = getEffectiveTf(currentId);
+            document.getElementById('qNumberPill').textContent = 'Câu ' + q.id + ' (Phần II · ' + (state.index + 1) + '/' + ids.length + ')';
+            document.getElementById('qTopicPill').textContent = q.topic;
+            document.getElementById('overridePill').classList.toggle('hidden', !q.overridden);
+            document.getElementById('qPrompt').textContent = q.prompt;
+            tableSlot.innerHTML = q.tableKey && TABLES[q.tableKey] ? '<div class="table-wrap">' + TABLES[q.tableKey] + '</div>' : '';
+
+            mcqArea.classList.add('hidden');
+            tfArea.classList.remove('hidden');
+            tfArea.innerHTML = '';
+
+            const ansObj = state.answersTf[q.id] || {};
+            const complete = isTfComplete(ansObj);
+            const showFeedback = (state.mode === 'practice' && complete) || (state.mode === 'exam' && state.submitted);
+
+            q.statements.forEach(function (st) {
+              const row = document.createElement('div');
+              row.className = 'tf-row';
+              const userVal = ansObj[st.key];
+              if (showFeedback) {
+                row.classList.add(userVal === st.correct ? 'ok' : 'bad');
+              }
+
+              const textEl = document.createElement('div');
+              textEl.style.fontWeight = '600';
+              textEl.textContent = st.key + ') ' + st.text;
+
+              const actions = document.createElement('div');
+              actions.className = 'tf-actions';
+
+              [['Đúng', true], ['Sai', false]].forEach(function (pair) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'tf-btn';
+                if (userVal === pair[1]) b.classList.add('active');
+                b.textContent = pair[0];
+                b.addEventListener('click', function () {
+                  if (!state.answersTf[q.id]) state.answersTf[q.id] = {};
+                  state.answersTf[q.id][st.key] = pair[1];
+                  renderQuestion();
+                  renderPalette();
+                });
+                actions.appendChild(b);
+              });
+
+              if (showFeedback) {
+                const tag = document.createElement('span');
+                tag.style.fontSize = '12px';
+                tag.style.fontWeight = '800';
+                tag.style.alignSelf = 'center';
+                tag.textContent = 'Đáp án: ' + (st.correct ? 'Đúng' : 'Sai') + ' — ' + st.explanation;
+                actions.appendChild(tag);
+              }
+
+              row.appendChild(textEl);
+              row.appendChild(actions);
+              tfArea.appendChild(row);
+            });
+
+            expBox.classList.add('hidden');
+            renderEditor(q);
+          }
+
+          document.getElementById('prevBtn').disabled = state.index === 0;
+          document.getElementById('nextBtn').disabled = state.index >= ids.length - 1;
+        } catch (err) {
+          showRecovery('Lỗi render câu hỏi: ' + (err && err.message ? err.message : 'không xác định'));
+        }
+      }
+
+      function renderSummary() {
+        const box = document.getElementById('resultSummary');
+        if (state.mode !== 'exam' || !state.submitted) {
+          box.classList.add('hidden');
+          return;
+        }
+        const res = computeExamResult();
+        box.classList.remove('hidden');
+        document.getElementById('resultScoreText').textContent = 'Kết quả: ' + res.label;
+        document.getElementById('resultDetailText').textContent = 'Đã lưu điểm cao nhất cho tài khoản ' + state.user + '.';
+      }
+
+      function renderAll() {
+        renderToolbarState();
+        renderSummary();
+        renderQuestion();
+        renderPalette();
+        updateHeaderBadges();
+      }
+
+      // =====================================================================
+      // 8. EVENT BINDINGS & INIT
+      // =====================================================================
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginUser(document.getElementById('studentNameInput').value);
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', logoutUser);
+
+      document.getElementById('tabMcq').addEventListener('click', function () {
+        state.section = 'mcq';
+        state.index = 0;
+        state.editorOpen = false;
+        renderAll();
+      });
+
+      document.getElementById('tabTf').addEventListener('click', function () {
+        state.section = 'tf';
+        state.index = 0;
+        state.editorOpen = false;
+        renderAll();
+      });
+
+      document.getElementById('modePractice').addEventListener('click', function () {
+        state.mode = 'practice';
+        state.submitted = false;
+        renderAll();
+      });
+
+      document.getElementById('modeExam').addEventListener('click', function () {
+        state.mode = 'exam';
+        state.submitted = false;
+        renderAll();
+      });
+
+      document.getElementById('shuffleBtn').addEventListener('click', function () {
+        buildOrders(true);
+        state.index = 0;
+        state.editorOpen = false;
+        renderAll();
+      });
+
+      document.getElementById('submitExamBtn').addEventListener('click', function () {
+        state.submitted = true;
+        const res = computeExamResult();
+        if (!state.bestScores[state.user]) state.bestScores[state.user] = {};
+        const prev = state.bestScores[state.user][state.section];
+        if (typeof prev !== 'number' || res.score > prev) {
+          state.bestScores[state.user][state.section] = res.score;
+          safeSet(STORAGE_KEYS.bestScores, JSON.stringify(state.bestScores));
+        }
+        renderAll();
+      });
+
+      document.getElementById('restartBtn').addEventListener('click', function () {
+        if (state.section === 'mcq') state.answersMcq = Object.create(null);
+        else state.answersTf = Object.create(null);
+        state.submitted = false;
+        state.index = 0;
+        state.editorOpen = false;
+        renderAll();
+      });
+
+      document.getElementById('reviewWrongBtn').addEventListener('click', function () {
+        state.mode = 'practice';
+        state.submitted = false;
+        renderAll();
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', function () {
+        if (state.index > 0) {
+          state.index--;
+          state.editorOpen = false;
+          renderQuestion();
+          renderPalette();
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', function () {
+        const ids = state.order[state.section] || [];
+        if (state.index < ids.length - 1) {
+          state.index++;
+          state.editorOpen = false;
+          renderQuestion();
+          renderPalette();
+        }
+      });
+
+      document.getElementById('editOverrideBtn').addEventListener('click', function () {
+        if (!state.isAdmin) return;
+        state.editorOpen = !state.editorOpen;
+        renderQuestion();
+      });
+
+      document.getElementById('reloadBtn').addEventListener('click', function () {
+        window.location.reload();
+      });
+
+      document.getElementById('resetDataBtn').addEventListener('click', function () {
+        safeRemove(STORAGE_KEYS.overrides);
+        safeRemove(STORAGE_KEYS.bestScores);
+        safeRemove(STORAGE_KEYS.user);
+        window.location.reload();
+      });
+
+      // Boot
+      buildOrders(false);
+      const savedUser = safeGet(STORAGE_KEYS.user);
+      if (savedUser && savedUser.trim()) {
+        state.user = savedUser.trim();
+        state.isAdmin = state.user === ADMIN_USERNAME;
+      }
+      applyGateVisibility();
+      if (state.user) {
+        renderAll();
+      }
+    })();
+  </script>
+</body>
+</html>
